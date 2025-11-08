@@ -9,9 +9,7 @@ import {
   Train,
   Hotel,
   ChevronRight,
-  Map,
   MapPin,
-  Star,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -24,6 +22,7 @@ import {
   Map as GoogleMap,
   AdvancedMarker,
 } from '@vis.gl/react-google-maps';
+import { useEffect, useState } from 'react';
 
 const offers = [
   {
@@ -58,15 +57,71 @@ const topRoutes = [
 const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
 
 const locations = [
-  { id: 'delhi', name: 'ISBT Kashmiri Gate, Delhi', position: { lat: 28.6667, lng: 77.2333 } },
-  { id: 'mumbai', name: 'Dadar TT, Mumbai', position: { lat: 19.0176, lng: 72.8479 } },
-  { id: 'bangalore', name: 'Majestic Bus Stand, Bangalore', position: { lat: 12.9767, lng: 77.5752 } },
-  { id: 'chennai', name: 'CMBT, Chennai', position: { lat: 13.0643, lng: 80.1995 } },
-  { id: 'kolkata', name: 'Esplanade Bus Stand, Kolkata', position: { lat: 22.5663, lng: 88.3533 } },
+  {
+    id: 'delhi',
+    name: 'ISBT Kashmiri Gate, Delhi',
+    position: { lat: 28.6667, lng: 77.2333 },
+  },
+  {
+    id: 'mumbai',
+    name: 'Dadar TT, Mumbai',
+    position: { lat: 19.0176, lng: 72.8479 },
+  },
+  {
+    id: 'bangalore',
+    name: 'Majestic Bus Stand, Bangalore',
+    position: { lat: 12.9767, lng: 77.5752 },
+  },
+  {
+    id: 'chennai',
+    name: 'CMBT, Chennai',
+    position: { lat: 13.0643, lng: 80.1995 },
+  },
+  {
+    id: 'kolkata',
+    name: 'Esplanade Bus Stand, Kolkata',
+    position: { lat: 22.5663, lng: 88.3533 },
+  },
 ];
 
+// Custom hook to watch user's location
+function useUserLocation() {
+  const [location, setLocation] = useState<{ lat: number; lng: number } | null>(
+    null
+  );
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!navigator.geolocation) {
+      setError('Geolocation is not supported by your browser.');
+      return;
+    }
+
+    const watchId = navigator.geolocation.watchPosition(
+      (position) => {
+        setLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (err) => {
+        setError(err.message);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0,
+      }
+    );
+
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
+
+  return { location, error };
+}
 
 export default function Home() {
+  const { location: userLocation } = useUserLocation();
   const getImage = (id: string) =>
     PlaceHolderImages.find((img) => img.id === id)?.imageUrl ||
     'https://placehold.co/600x400';
@@ -190,7 +245,7 @@ export default function Home() {
         <section className="bg-slate-100 py-12">
           <div className="container mx-auto px-4">
             <div className="mb-6 text-center">
-               <h2 className="text-2xl font-bold text-foreground">
+              <h2 className="text-2xl font-bold text-foreground">
                 Top Bus Routes
               </h2>
               <p className="text-muted-foreground">
@@ -201,17 +256,24 @@ export default function Home() {
               <div className="md:col-span-1">
                 <Card>
                   <div className="p-4">
-                    <h3 className="mb-4 text-lg font-semibold">Popular Routes</h3>
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Popular Routes
+                    </h3>
                     <div className="space-y-3">
                       {topRoutes.map((route, index) => (
-                        <div key={index} className="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm">
+                        <div
+                          key={index}
+                          className="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm"
+                        >
                           <div className="flex items-center gap-3">
                             <div className="rounded-full bg-primary/10 p-2">
                               <Bus className="h-5 w-5 text-primary" />
                             </div>
                             <div>
                               <p className="font-medium">{route.from}</p>
-                              <p className="text-sm text-muted-foreground">to {route.to}</p>
+                              <p className="text-sm text-muted-foreground">
+                                to {route.to}
+                              </p>
                             </div>
                           </div>
                           <ChevronRight className="h-5 w-5 text-muted-foreground" />
@@ -234,14 +296,23 @@ export default function Home() {
                         gestureHandling={'greedy'}
                         disableDefaultUI={true}
                       >
-                         {locations.map((location) => (
-                          <AdvancedMarker key={location.id} position={location.position} title={location.name}>
-                             <div className="group relative">
-                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-semibold shadow-md opacity-0 group-hover:opacity-100">
-                                  {location.name}
-                                </div>
-                                <MapPin className="h-7 w-7 text-primary drop-shadow-md" />
+                        {userLocation && (
+                          <AdvancedMarker position={userLocation}>
+                            <div className="h-4 w-4 rounded-full bg-blue-500 border-2 border-white shadow-lg animate-pulse"></div>
+                          </AdvancedMarker>
+                        )}
+                        {locations.map((location) => (
+                          <AdvancedMarker
+                            key={location.id}
+                            position={location.position}
+                            title={location.name}
+                          >
+                            <div className="group relative">
+                              <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-semibold shadow-md opacity-0 group-hover:opacity-100">
+                                {location.name}
                               </div>
+                              <MapPin className="h-7 w-7 text-primary drop-shadow-md" />
+                            </div>
                           </AdvancedMarker>
                         ))}
                       </GoogleMap>
