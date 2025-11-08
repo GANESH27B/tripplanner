@@ -27,12 +27,3 @@ export type Bus = {
   nextStop: string;
   eta: string;
 };
-
-export type Pharmacy = {
-  id: string;
-  name: string;
-  position: {
-    lat: number;
-    lng: number;
-  };
-};

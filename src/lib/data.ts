@@ -1,4 +1,4 @@
-import { Bus, Route, Pharmacy } from './types';
+import { Bus, Route } from './types';
 
 // More realistic and spread-out data for India
 export const busData: { routes: Route[]; buses: Bus[] } = {
@@ -63,12 +63,3 @@ export const busData: { routes: Route[]; buses: Bus[] } = {
     { id: 'bus-302', routeId: 'route-3', position: { lat: 13.0, lng: 77.62 }, nextStop: 'Hebbal', eta: '12 mins' },
   ],
 };
-
-export const pharmacyData: Pharmacy[] = [
-    { id: 'pharm-1', name: 'Apollo Pharmacy, Delhi', position: { lat: 28.6139, lng: 77.2090 } },
-    { id: 'pharm-2', name: 'MedPlus, Mumbai', position: { lat: 19.0760, lng: 72.8777 } },
-    { id: 'pharm-3', name: 'Wellness Forever, Pune', position: { lat: 18.5204, lng: 73.8567 } },
-    { id: 'pharm-4', name: 'Frank Ross, Kolkata', position: { lat: 22.5726, lng: 88.3639 } },
-    { id: 'pharm-5', name: 'Trust Pharmacy, Chennai', position: { lat: 13.0827, lng: 80.2707 } },
-    { id: 'pharm-6', name: 'Himalaya Store, Bangalore', position: { lat: 12.9716, lng: 77.5946 } },
-];

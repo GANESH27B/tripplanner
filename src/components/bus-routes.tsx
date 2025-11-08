@@ -31,7 +31,7 @@ export default function BusRoutes({
   selectedRouteId,
 }: BusRoutesProps) {
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null);
-  const [userLocation, setUserLocation] = useState<{
+  const [, setUserLocation] = useState<{
     lat: number;
     lng: number;
   } | null>(null);

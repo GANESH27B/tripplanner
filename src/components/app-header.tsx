@@ -1,11 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import {
   TicketPercent,
   Ticket,
   CircleHelp,
   User,
   Crown,
+  Map,
 } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -13,9 +15,9 @@ export default function AppHeader() {
   return (
     <header className="flex h-20 shrink-0 items-center justify-between border-b bg-white px-4 shadow-sm md:px-6">
       <div className="flex items-center gap-6">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
            <span className="text-3xl font-bold text-red-600">abhibus</span>
-        </div>
+        </Link>
         <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
           <Crown className="h-10 w-10 text-amber-400" />
           <div>
@@ -26,6 +28,11 @@ export default function AppHeader() {
       </div>
       <div className="flex items-center gap-4">
         <nav className="hidden items-center gap-6 lg:flex">
+          <Button variant="link" className="text-base font-medium text-slate-700" asChild>
+            <Link href="/live-tracking">
+              <Map className="mr-2 h-5 w-5" /> Live Tracking
+            </Link>
+          </Button>
           <Button variant="link" className="text-base font-medium text-slate-700">
             <TicketPercent className="mr-2 h-5 w-5" /> Offers
           </Button>
