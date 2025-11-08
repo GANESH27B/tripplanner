@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Lightbulb, ServerCrash } from 'lucide-react';
+import { Bot, ServerCrash } from 'lucide-react';
 import Image from 'next/image';
 
 import {
@@ -76,23 +76,24 @@ const ItineraryPlanner = () => {
   const cardImage = PlaceHolderImages.find(img => img.id === 'itinerary-card-image');
 
   return (
-    <div className="p-4">
-      <Card>
+    <div className="p-4 space-y-6">
+      <Card className="border-primary/20 bg-primary/5">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Lightbulb className="text-accent" />
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Bot className="text-primary" />
             {t('planYourTrip')}
           </CardTitle>
+          <CardDescription>Enter your destinations to get a smart itinerary.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
                 control={form.control}
                 name="destinations"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Destinations</FormLabel>
+                    <FormLabel className="text-xs font-semibold">Destinations</FormLabel>
                     <FormControl>
                       <Input placeholder={t('destinationsPlaceholder')} {...field} />
                     </FormControl>
@@ -112,10 +113,10 @@ const ItineraryPlanner = () => {
         {loading && (
           <Card>
             <CardHeader>
-              <Skeleton className="h-8 w-3/4" />
-              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-4 w-1/2 mt-2" />
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-3">
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-2/3" />
@@ -149,10 +150,10 @@ const ItineraryPlanner = () => {
                 <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
                     {itinerary.itinerary.split('\n').map((line, index) => {
                         if (line.trim().startsWith('**') && line.trim().endsWith('**')) {
-                            return <h3 key={index} className="font-headline font-bold text-lg mt-4 mb-2">{line.replaceAll('**', '')}</h3>
+                            return <h3 key={index}>{line.replaceAll('**', '')}</h3>
                         }
                         if (line.trim().startsWith('*')) {
-                            return <li key={index} className="ml-4">{line.replace('*','').trim()}</li>
+                            return <li key={index}>{line.replace('*','').trim()}</li>
                         }
                         if(line.trim() === '') {
                             return <Separator key={index} className="my-4" />;

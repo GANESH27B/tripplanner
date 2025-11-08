@@ -1,20 +1,50 @@
 'use client';
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
 
+import type { Route } from '@/lib/types';
+import { useBusData } from '@/hooks/use-bus-data';
+
+import { Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { Skeleton } from '@/components/ui/skeleton';
+import SidebarContent from '@/components/sidebar-content';
 import AppHeader from '@/components/app-header';
-import FeatureGrid from '@/components/feature-grid';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import MapsApiProvider from '@/lib/maps-api-provider';
+
+// Dynamically import the MapView component to avoid SSR issues with Google Maps
+const MapView = dynamic(() => import('@/components/map-view'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-full w-full" />,
+});
 
 export default function Home() {
+  const { buses, routes } = useBusData();
+  const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+
+  const selectedRoute =
+    routes.find((route) => route.id === selectedRouteId) || null;
+
+  const handleRouteSelect = (id: string) => {
+    setSelectedRouteId(id === selectedRouteId ? null : id);
+  };
+
   return (
     <div className="flex h-dvh w-full flex-col bg-background">
-      <SidebarProvider>
-        <AppHeader />
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <main className="flex-1 overflow-y-auto p-4 md:p-6">
-            <FeatureGrid />
-          </main>
-        </div>
-      </SidebarProvider>
+      <AppHeader />
+      <div className="flex flex-1 overflow-hidden">
+        <Sidebar>
+          <SidebarContent
+            routes={routes}
+            selectedRouteId={selectedRouteId}
+            onRouteSelect={handleRouteSelect}
+          />
+        </Sidebar>
+        <SidebarInset>
+          <MapsApiProvider>
+            <MapView buses={buses} routes={routes} selectedRoute={selectedRoute} />
+          </MapsApiProvider>
+        </SidebarInset>
+      </div>
     </div>
   );
 }
