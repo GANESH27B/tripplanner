@@ -17,6 +17,18 @@ interface MapViewProps {
   buses: Bus[];
   routes: Route[];
   selectedRoute: Route | null;
+  userLocation: { lat: number; lng: number } | null;
+}
+
+const UserLocationMarker = ({ position }: { position: {lat: number, lng: number} }) => {
+  return (
+    <AdvancedMarker position={position}>
+      <div className="relative flex h-4 w-4">
+        <div className="absolute h-full w-full animate-ping rounded-full bg-primary opacity-75"></div>
+        <div className="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-primary"></div>
+      </div>
+    </AdvancedMarker>
+  );
 }
 
 const BusMarker = ({ bus, route }: { bus: Bus; route?: Route }) => {
@@ -100,8 +112,10 @@ export default function MapView({
   buses,
   routes,
   selectedRoute,
+  userLocation
 }: MapViewProps) {
   const [mapCenter, setMapCenter] = useState({ lat: 18.5204, lng: 73.8567 }); // Pune center
+  const [hasCenteredOnUser, setHasCenteredOnUser] = useState(false);
 
   const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID';
 
@@ -111,6 +125,13 @@ export default function MapView({
     }
     return buses;
   }, [buses, selectedRoute]);
+
+  useEffect(() => {
+    if (userLocation && !hasCenteredOnUser) {
+      setMapCenter(userLocation);
+      setHasCenteredOnUser(true);
+    }
+  }, [userLocation, hasCenteredOnUser]);
 
   useEffect(() => {
     if (selectedRoute && selectedRoute.path.length > 0) {
@@ -124,11 +145,13 @@ export default function MapView({
     <div className="h-full w-full">
       <Map
         defaultZoom={12}
+        zoom={userLocation && hasCenteredOnUser ? 15 : 12}
         center={mapCenter}
         mapId={mapId}
         gestureHandling={'greedy'}
         disableDefaultUI={true}
       >
+        {userLocation && <UserLocationMarker position={userLocation} />}
         {visibleBuses.map((bus) => {
           const route = routes.find((r) => r.id === bus.routeId);
           return <BusMarker key={bus.id} bus={bus} route={route} />;

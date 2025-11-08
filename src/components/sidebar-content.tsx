@@ -10,7 +10,6 @@ import {
 import { useTranslation } from '@/lib/i18n';
 import BusRoutes from './bus-routes';
 import ItineraryPlanner from './itinerary-planner';
-import AppHeader from './app-header';
 
 interface SidebarContentProps {
   routes: RouteType[];
@@ -27,9 +26,6 @@ export default function SidebarContent({
 
   return (
     <>
-      <SidebarHeader className="p-0 border-b">
-         <AppHeader />
-      </SidebarHeader>
       <SidebarContentArea className="p-0">
         <Tabs defaultValue="routes" className="flex h-full flex-col">
           <TabsList className="mx-2 grid w-auto grid-cols-2 mt-2">

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
 import type { Route } from '@/lib/types';
@@ -24,6 +24,33 @@ const MapView = dynamic(() => import('@/components/map-view'), {
 export default function Home() {
   const { buses, routes } = useBusData();
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+
+  useEffect(() => {
+    let watchId: number;
+    if (navigator.geolocation) {
+      watchId = navigator.geolocation.watchPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setUserLocation({ lat: latitude, lng: longitude });
+        },
+        (error) => {
+          console.error("Error getting user location:", error);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 5000,
+          maximumAge: 0,
+        }
+      );
+    }
+
+    return () => {
+      if (navigator.geolocation && watchId) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+    };
+  }, []);
 
   const selectedRoute =
     routes.find((route) => route.id === selectedRouteId) || null;
@@ -50,6 +77,7 @@ export default function Home() {
                 buses={buses}
                 routes={routes}
                 selectedRoute={selectedRoute}
+                userLocation={userLocation}
               />
             </MapsApiProvider>
           </SidebarInset>
