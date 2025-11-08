@@ -1,101 +1,45 @@
 'use client';
 
-import { Pill, Zap, ChevronDown, User, Tag, ShoppingCart, Menu } from 'lucide-react';
-import { Button } from './ui/button';
 import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-
-const NavLink = ({ href, children, hasDropdown = false }: { href: string; children: React.ReactNode, hasDropdown?: boolean }) => (
-    <a href={href} className="flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary">
-        {children}
-        {hasDropdown && <ChevronDown className="h-4 w-4" />}
-    </a>
-);
-
+  TicketPercent,
+  Ticket,
+  CircleHelp,
+  User,
+  Crown,
+} from 'lucide-react';
+import { Button } from './ui/button';
 
 export default function AppHeader() {
-  const renderNavLinks = () => (
-    <>
-      <NavLink href="#" hasDropdown>Medicine</NavLink>
-      <NavLink href="#" hasDropdown>Healthcare</NavLink>
-      <NavLink href="#">Doctor Consult</NavLink>
-      <NavLink href="#" hasDropdown>Lab Tests</NavLink>
-      <NavLink href="#">PLUS</NavLink>
-      <NavLink href="#" hasDropdown>Health Insights</NavLink>
-      <NavLink href="#">Offers</NavLink>
-    </>
-  );
-
   return (
-    <header className="border-b bg-background sticky top-0 z-50">
-        <div className="container mx-auto px-4">
-            <div className="flex h-16 items-center justify-between">
-                <div className="flex items-center gap-8">
-                    <a href="#" className="flex items-center gap-2">
-                        <Pill className="h-8 w-8 text-primary" />
-                        <span className="text-xl font-bold text-foreground">
-                            PharmEasy
-                        </span>
-                    </a>
-                    <div className="hidden md:flex items-center text-sm font-medium text-muted-foreground">
-                        <Zap className="h-4 w-4 text-yellow-500 fill-current" />
-                        <span className="ml-2">Express delivery to</span>
-                        <a href="#" className="ml-1 font-bold text-foreground flex items-center">
-                            400001 Mumbai
-                            <ChevronDown className="h-4 w-4" />
-                        </a>
-                    </div>
-                </div>
-
-                <div className="hidden lg:flex items-center gap-4">
-                    <Button variant="ghost" className="flex items-center gap-2">
-                        <User className="h-5 w-5" />
-                        <span className="text-sm font-medium">Hello, Log in</span>
-                    </Button>
-                    <Button variant="ghost" className="flex items-center gap-2">
-                        <Tag className="h-5 w-5" />
-                        <span className="text-sm font-medium">Offers</span>
-                    </Button>
-                    <Button variant="ghost" className="flex items-center gap-2">
-                        <ShoppingCart className="h-5 w-5" />
-                        <span className="text-sm font-medium">Cart</span>
-                    </Button>
-                </div>
-                 <div className="lg:hidden">
-                    <Sheet>
-                        <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <Menu />
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="right">
-                           <div className="flex flex-col gap-6 p-6">
-                            {renderNavLinks()}
-                            <hr />
-                             <Button variant="ghost" className="flex items-center gap-2 justify-start">
-                                <User className="h-5 w-5" />
-                                <span className="text-sm font-medium">Hello, Log in</span>
-                            </Button>
-                            <Button variant="ghost" className="flex items-center gap-2 justify-start">
-                                <Tag className="h-5 w-5" />
-                                <span className="text-sm font-medium">Offers</span>
-                            </Button>
-                            <Button variant="ghost" className="flex items-center gap-2 justify-start">
-                                <ShoppingCart className="h-5 w-5" />
-                                <span className="text-sm font-medium">Cart</span>
-                            </Button>
-                           </div>
-                        </SheetContent>
-                    </Sheet>
-                </div>
-            </div>
-            <nav className="hidden lg:flex h-12 items-center justify-center gap-6">
-              {renderNavLinks()}
-            </nav>
+    <header className="flex h-20 shrink-0 items-center justify-between border-b bg-white px-4 shadow-sm md:px-6">
+      <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2">
+           <span className="text-3xl font-bold text-red-600">abhibus</span>
         </div>
+        <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
+          <Crown className="h-10 w-10 text-amber-400" />
+          <div>
+            <p className="text-sm font-bold text-slate-600">Trusted by</p>
+            <p className="text-lg font-extrabold text-slate-800">5 Crore+ Indians</p>
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center gap-4">
+        <nav className="hidden items-center gap-6 lg:flex">
+          <Button variant="link" className="text-base font-medium text-slate-700">
+            <TicketPercent className="mr-2 h-5 w-5" /> Offers
+          </Button>
+          <Button variant="link" className="text-base font-medium text-slate-700">
+            <Ticket className="mr-2 h-5 w-5" /> Track Ticket
+          </Button>
+          <Button variant="link" className="text-base font-medium text-slate-700">
+            <CircleHelp className="mr-2 h-5 w-5" /> Need Help?
+          </Button>
+        </nav>
+        <Button variant="outline" className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex">
+          <User className="mr-2 h-5 w-5" /> Login/SignUp
+        </Button>
+      </div>
     </header>
   );
 }

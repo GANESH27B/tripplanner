@@ -1,70 +1,34 @@
 {
   "placeholderImages": [
     {
-      "id": "promo-banner-1",
-      "description": "Promotional banner for a flash sale on full body checkups.",
-      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGglMjBjaGVja3VwfGVufDB8fHx8MTc2MjYxNzA5MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "health checkup"
+      "id": "hero-background",
+      "description": "A scenic landscape with a bus on a road under a blue sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1594623067787-4f4f1a9acc40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYW5kc2NhcGUlMjBidXN8ZW58MHx8fHwxNzYyNjE3NjgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "landscape bus"
     },
     {
-      "id": "promo-banner-2",
-      "description": "Advertisement for Evion vitamins.",
-      "imageUrl": "https://images.unsplash.com/photo-1683394541762-f96c0d03dc38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aXRhbWluJTIwc3VwcGxlbWVudHxlbnwwfHx8fDE3NjI2MTcwOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "vitamin supplement"
+      "id": "offer-scorpio",
+      "description": "Promotional offer to win a Scorpio car and other gadgets.",
+      "imageUrl": "https://images.unsplash.com/photo-1647221598520-ce1d0da89985?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9tb3Rpb25hbCUyMG9mZmVyfGVufDB8fHx8MTc2MjYxNzY4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "promotional offer"
     },
     {
-      "id": "promo-banner-3",
-      "description": "Banner for online doctor consultations.",
-      "imageUrl": "https://images.unsplash.com/photo-1758691462749-a95ce1bd7f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvbmxpbmUlMjBkb2N0b3J8ZW58MHx8fHwxNzYyNjE3MDkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "online doctor"
+      "id": "offer-grandsale",
+      "description": "Grand winter bus sale with 50% off.",
+      "imageUrl": "https://images.unsplash.com/photo-1690983330539-df621f699bd4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzYWxlJTIwYmFubmVyfGVufDB8fHx8MTc2MjYxNzY4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sale banner"
     },
     {
-      "id": "category-medicine",
-      "description": "Image for the medicine category.",
-      "imageUrl": "https://images.unsplash.com/photo-1632024894467-10dd0266ad92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwaWxscyUyMGJvdHRsZXxlbnwwfHx8fDE3NjI2MTMwNDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pills bottle"
+      "id": "offer-rbl",
+      "description": "RBL bank offer with flat 300 off.",
+      "imageUrl": "https://images.unsplash.com/photo-1746682817408-ee9ca79ece74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiYW5rJTIwb2ZmZXJ8ZW58MHx8fHwxNzYyNjE3NjgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bank offer"
     },
     {
-      "id": "category-lab-tests",
-      "description": "Image for the lab tests category.",
-      "imageUrl": "https://images.unsplash.com/photo-1697192156499-d85cfe1452c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZXN0JTIwdHViZXxlbnwwfHx8fDE3NjI2MTcwOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "test tube"
-    },
-    {
-      "id": "category-doctor-consult",
-      "description": "Image for the doctor consult category.",
-      "imageUrl": "https://images.unsplash.com/photo-1645066928295-2506defde470?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2N0b3IlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzYyNjE3MDkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "doctor illustration"
-    },
-    {
-      "id": "category-branded-substitute",
-      "description": "Image for the branded substitute category.",
-      "imageUrl": "https://images.unsplash.com/photo-1727170235380-b53791cdd90d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXBzdWxlJTIwbW9uZXl8ZW58MHx8fHwxNzYyNjE3MDkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "capsule money"
-    },
-    {
-      "id": "category-healthcare",
-      "description": "Image for the healthcare products category.",
-      "imageUrl": "https://images.unsplash.com/photo-1754821480096-61d29809d19f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGVhbHRoY2FyZSUyMHByb2R1Y3RzfGVufDB8fHx8MTc2MjYxNzA5MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "healthcare products"
-    },
-    {
-      "id": "category-health-blogs",
-      "description": "Image for the health blogs category.",
-      "imageUrl": "https://images.unsplash.com/reserve/Af0sF2OS5S5gatqrKzVP_Silhoutte.jpg?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoZWFydCUyMGhhbmR8ZW58MHx8fHwxNzYyNjE3MDkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "heart hand"
-    },
-    {
-      "id": "category-plus",
-      "description": "Image for the PLUS membership category.",
-      "imageUrl": "https://images.unsplash.com/photo-1673687787025-491af34cbc5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtZW1iZXJzaGlwJTIwY2FyZHxlbnwwfHx8fDE3NjI2MTcwOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "membership card"
-    },
-    {
-      "id": "category-offers",
-      "description": "Image for the offers category.",
-      "imageUrl": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnaWZ0JTIwYm94fGVufDB8fHx8MTc2MjYwMTk4OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gift box"
+      "id": "offer-au",
+      "description": "AU bank offer with savings.",
+      "imageUrl": "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHw4fHxjcmVkaXQlMjBjYXJkfGVufDB8fHx8MTc2MjU0NTU5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "credit card"
     }
   ]
 }

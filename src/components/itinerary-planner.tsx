@@ -1,0 +1,146 @@
+'use client';
+
+import { useState } from 'react';
+import { Bot, Send, User, Loader, Sparkles } from 'lucide-react';
+import { generateTouristItinerary } from '@/ai/flows/tourist-itinerary-generation';
+import { busData } from '@/lib/data';
+import { Avatar, AvatarFallback } from './ui/avatar';
+import { Button } from './ui/button';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from './ui/card';
+import { Input } from './ui/input';
+import { ScrollArea } from './ui/scroll-area';
+import { useTranslation } from '@/lib/i18n.tsx';
+
+type Message = {
+  role: 'user' | 'assistant';
+  content: string;
+};
+
+export default function ItineraryPlanner() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    const userMessage: Message = { role: 'user', content: input };
+    setMessages((prev) => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      const busSchedules = JSON.stringify(busData, null, 2);
+      const result = await generateTouristItinerary({
+        destinations: input,
+        busSchedules,
+      });
+
+      const assistantMessage: Message = {
+        role: 'assistant',
+        content: result.itinerary,
+      };
+      setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+      console.error('Error generating itinerary:', error);
+      const errorMessage: Message = {
+        role: 'assistant',
+        content: 'Sorry, I had trouble planning your trip. Please try again.',
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Card className="flex h-full flex-col border-0 shadow-none">
+      <CardHeader className="p-4">
+        <CardTitle className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-primary" />{' '}
+          {t('itinerary_planner.title')}
+        </CardTitle>
+        <CardDescription>Tell the AI where you want to go.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
+        <ScrollArea className="flex-1 pr-4">
+          <div className="space-y-4">
+            {messages.map((message, index) => (
+              <div
+                key={index}
+                className={`flex items-start gap-3 ${
+                  message.role === 'user' ? 'justify-end' : ''
+                }`}
+              >
+                {message.role === 'assistant' && (
+                  <Avatar className="h-8 w-8 border-2 border-primary/50">
+                    <AvatarFallback className="bg-primary/20">
+                      <Bot className="h-5 w-5 text-primary" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+                <div
+                  className={`max-w-[85%] rounded-lg p-3 text-sm shadow-sm ${
+                    message.role === 'user'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted'
+                  }`}
+                >
+                  <div
+                    className="prose prose-sm max-w-full"
+                    dangerouslySetInnerHTML={{
+                      __html: message.content.replace(/\n/g, '<br />'),
+                    }}
+                  />
+                </div>
+                {message.role === 'user' && (
+                  <Avatar className="h-8 w-8 border">
+                    <AvatarFallback>
+                      <User className="h-5 w-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+              </div>
+            ))}
+            {isLoading && (
+              <div className="flex items-start gap-3">
+                <Avatar className="h-8 w-8 border-2 border-primary/50">
+                  <AvatarFallback className="bg-primary/20">
+                    <Bot className="h-5 w-5 text-primary" />
+                  </AvatarFallback>
+                </Avatar>
+                <div className="rounded-lg bg-muted p-3 shadow-sm">
+                  <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
+                </div>
+              </div>
+            )}
+          </div>
+        </ScrollArea>
+        <form onSubmit={handleSendMessage} className="mt-4 flex gap-2">
+          <Input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={t('itinerary_planner.placeholder')}
+            disabled={isLoading}
+          />
+          <Button
+            type="submit"
+            disabled={isLoading}
+            size="icon"
+            className="shrink-0"
+          >
+            <Send className="h-4 w-4" />
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
