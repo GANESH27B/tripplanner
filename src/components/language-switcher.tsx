@@ -8,9 +8,9 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select';
-import { Button } from './ui/button';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from './ui/button';
 
 export default function LanguageSwitcher() {
   const { language, setLanguage } = useTranslation();
@@ -20,11 +20,14 @@ export default function LanguageSwitcher() {
       value={language}
       onValueChange={(value) => setLanguage(value as 'en' | 'hi')}
     >
-      <SelectTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <Languages className="h-4 w-4" />
-          <span className="sr-only">Change Language</span>
-        </Button>
+      <SelectTrigger
+        className={cn(
+          buttonVariants({ variant: 'ghost', size: 'icon' }),
+          'h-8 w-8'
+        )}
+      >
+        <Languages className="h-4 w-4" />
+        <span className="sr-only">Change Language</span>
       </SelectTrigger>
       <SelectContent align="end">
         <SelectItem value="en">English</SelectItem>
