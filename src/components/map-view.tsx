@@ -5,7 +5,7 @@ import {
   Map,
   AdvancedMarker,
   InfoWindow,
-  Polyline,
+  useMap,
 } from '@vis.gl/react-google-maps';
 import type { Bus, Route, Stop } from '@/lib/types';
 import { BusFront, MapPin } from 'lucide-react';
@@ -72,6 +72,41 @@ const StopMarker = ({ stop, color }: { stop: Stop, color: string }) => {
   );
 };
 
+const RoutePolyline = ({ route }: { route: Route | null }) => {
+  const map = useMap();
+  const [polyline, setPolyline] = useState<google.maps.Polyline | null>(null);
+
+  useEffect(() => {
+    if (!map || !route) {
+      if (polyline) {
+        polyline.setMap(null);
+      }
+      return;
+    }
+
+    if (polyline) {
+      polyline.setMap(null);
+    }
+    
+    const newPolyline = new google.maps.Polyline({
+      path: route.path,
+      strokeColor: route.color,
+      strokeOpacity: 0.8,
+      strokeWeight: 5,
+    });
+    
+    newPolyline.setMap(map);
+    setPolyline(newPolyline);
+    
+    return () => {
+      newPolyline.setMap(null);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, route]);
+
+  return null;
+}
+
 
 export default function MapView({
   buses,
@@ -110,14 +145,9 @@ export default function MapView({
           const route = routes.find((r) => r.id === bus.routeId);
           return <BusMarker key={bus.id} bus={bus} route={route} />;
         })}
+        <RoutePolyline route={selectedRoute} />
         {selectedRoute && (
           <>
-            <Polyline
-              path={selectedRoute.path}
-              strokeColor={selectedRoute.color}
-              strokeOpacity={0.8}
-              strokeWeight={5}
-            />
             {selectedRoute.stops.map((stop) => (
               <StopMarker key={stop.id} stop={stop} color={selectedRoute.color} />
             ))}
