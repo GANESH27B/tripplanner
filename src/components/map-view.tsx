@@ -4,7 +4,6 @@ import { useState, useMemo, useEffect } from 'react';
 import {
   Map,
   AdvancedMarker,
-  Pin,
   InfoWindow,
   Polyline,
 } from '@vis.gl/react-google-maps';

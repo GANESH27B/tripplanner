@@ -33,7 +33,7 @@ export default function MapsApiProvider({
   }
 
   return (
-    <APIProvider apiKey={apiKey} libraries={['marker']}>
+    <APIProvider apiKey={apiKey} libraries={['marker', 'geometry']}>
       {children}
     </APIProvider>
   );
