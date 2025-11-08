@@ -9,6 +9,9 @@ import {
   Train,
   Hotel,
   ChevronRight,
+  Map,
+  MapPin,
+  Star,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -16,6 +19,11 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import AppHeader from '@/components/app-header';
+import {
+  APIProvider,
+  Map as GoogleMap,
+  AdvancedMarker,
+} from '@vis.gl/react-google-maps';
 
 const offers = [
   {
@@ -40,6 +48,24 @@ const offers = [
   },
 ];
 
+const topRoutes = [
+  { from: 'Delhi', to: 'Manali' },
+  { from: 'Bangalore', to: 'Goa' },
+  { from: 'Hyderabad', to: 'Bangalore' },
+  { from: 'Delhi', to: 'Chandigarh' },
+];
+
+const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
+
+const locations = [
+  { id: 'delhi', name: 'ISBT Kashmiri Gate, Delhi', position: { lat: 28.6667, lng: 77.2333 } },
+  { id: 'mumbai', name: 'Dadar TT, Mumbai', position: { lat: 19.0176, lng: 72.8479 } },
+  { id: 'bangalore', name: 'Majestic Bus Stand, Bangalore', position: { lat: 12.9767, lng: 77.5752 } },
+  { id: 'chennai', name: 'CMBT, Chennai', position: { lat: 13.0643, lng: 80.1995 } },
+  { id: 'kolkata', name: 'Esplanade Bus Stand, Kolkata', position: { lat: 22.5663, lng: 88.3533 } },
+];
+
+
 export default function Home() {
   const getImage = (id: string) =>
     PlaceHolderImages.find((img) => img.id === id)?.imageUrl ||
@@ -49,8 +75,10 @@ export default function Home() {
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
       <AppHeader />
       <main className="flex-1">
-        <section className="relative bg-cover bg-center bg-no-repeat py-20 text-white"
-          style={{ backgroundImage: `url(${getImage('hero-background')})` }}>
+        <section
+          className="relative bg-cover bg-center bg-no-repeat py-20 text-white"
+          style={{ backgroundImage: `url(${getImage('hero-background')})` }}
+        >
           <div className="absolute inset-0 bg-blue-800/30"></div>
           <div className="container relative z-10 mx-auto px-4">
             <Card className="mx-auto max-w-4xl p-4 sm:p-6">
@@ -107,8 +135,18 @@ export default function Home() {
                         className="h-12 w-full rounded-lg bg-slate-100 pl-12 text-base"
                       />
                     </div>
-                    <Button variant="outline" className="h-12 text-base font-normal">Today</Button>
-                    <Button variant="outline" className="h-12 text-base font-normal">Tomorrow</Button>
+                    <Button
+                      variant="outline"
+                      className="h-12 text-base font-normal"
+                    >
+                      Today
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-12 text-base font-normal"
+                    >
+                      Tomorrow
+                    </Button>
                     <Button className="h-12 bg-primary px-8 text-lg hover:bg-primary/90">
                       Search <ChevronRight className="ml-1 h-6 w-6" />
                     </Button>
@@ -131,7 +169,10 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {offers.map((offer) => (
-                <Card key={offer.code} className="overflow-hidden rounded-xl transition-shadow hover:shadow-lg">
+                <Card
+                  key={offer.code}
+                  className="overflow-hidden rounded-xl transition-shadow hover:shadow-lg"
+                >
                   <Image
                     src={getImage(offer.imageId)}
                     alt={offer.title}
@@ -145,13 +186,79 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section className="bg-slate-100 py-12">
+          <div className="container mx-auto px-4">
+            <div className="mb-6 text-center">
+               <h2 className="text-2xl font-bold text-foreground">
+                Top Bus Routes
+              </h2>
+              <p className="text-muted-foreground">
+                Explore maps of major bus terminals across India.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              <div className="md:col-span-1">
+                <Card>
+                  <div className="p-4">
+                    <h3 className="mb-4 text-lg font-semibold">Popular Routes</h3>
+                    <div className="space-y-3">
+                      {topRoutes.map((route, index) => (
+                        <div key={index} className="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm">
+                          <div className="flex items-center gap-3">
+                            <div className="rounded-full bg-primary/10 p-2">
+                              <Bus className="h-5 w-5 text-primary" />
+                            </div>
+                            <div>
+                              <p className="font-medium">{route.from}</p>
+                              <p className="text-sm text-muted-foreground">to {route.to}</p>
+                            </div>
+                          </div>
+                          <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </div>
+              <div className="md:col-span-2">
+                <Card className="overflow-hidden">
+                  <div className="h-[400px] w-full">
+                    <APIProvider
+                      apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
+                    >
+                      <GoogleMap
+                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
+                        defaultCenter={INDIA_CENTER}
+                        defaultZoom={4.5}
+                        gestureHandling={'greedy'}
+                        disableDefaultUI={true}
+                      >
+                         {locations.map((location) => (
+                          <AdvancedMarker key={location.id} position={location.position} title={location.name}>
+                             <div className="group relative">
+                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-semibold shadow-md opacity-0 group-hover:opacity-100">
+                                  {location.name}
+                                </div>
+                                <MapPin className="h-7 w-7 text-primary drop-shadow-md" />
+                              </div>
+                          </AdvancedMarker>
+                        ))}
+                      </GoogleMap>
+                    </APIProvider>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-       <footer className="bg-slate-800 text-slate-300 py-8">
-          <div className="container mx-auto px-4 text-center text-sm">
-            <p>&copy; {new Date().getFullYear()} abhibus. All rights reserved.</p>
-          </div>
-        </footer>
+      <footer className="bg-slate-800 py-8 text-slate-300">
+        <div className="container mx-auto px-4 text-center text-sm">
+          <p>&copy; {new Date().getFullYear()} abhibus. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
