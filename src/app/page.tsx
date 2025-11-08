@@ -290,7 +290,6 @@ export default function Home() {
                       apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
                     >
                       <GoogleMap
-                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
                         defaultCenter={INDIA_CENTER}
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}

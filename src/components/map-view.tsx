@@ -96,7 +96,6 @@ export default function MapView({ selectedRoute, selectedBus }: MapViewProps) {
   return (
     <div className="relative h-full w-full">
       <Map
-        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
         defaultCenter={INDIA_CENTER}
         defaultZoom={5}
         gestureHandling={'greedy'}
