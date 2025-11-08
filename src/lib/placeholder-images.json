@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "itinerary-card-image",
+      "description": "A vibrant cityscape view from a bus window, representing travel and exploration.",
+      "imageUrl": "https://images.unsplash.com/photo-1713096849818-0ef8023980e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwYnVzfGVufDB8fHx8MTc2MjUyNDk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city bus"
+    }
+  ]
 }
