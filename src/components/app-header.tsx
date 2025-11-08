@@ -10,6 +10,7 @@ import {
   Map,
 } from 'lucide-react';
 import { Button } from './ui/button';
+import LanguageSwitcher from './language-switcher';
 
 export default function AppHeader() {
   return (
@@ -43,9 +44,14 @@ export default function AppHeader() {
             <CircleHelp className="mr-2 h-5 w-5" /> Need Help?
           </Button>
         </nav>
-        <Button variant="outline" className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex">
-          <User className="mr-2 h-5 w-5" /> Login/SignUp
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex">
+            <div className="flex items-center">
+              <User className="mr-2 h-5 w-5" /> Login/SignUp
+            </div>
+          </Button>
+        </div>
+        <LanguageSwitcher />
       </div>
     </header>
   );
