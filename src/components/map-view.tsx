@@ -74,34 +74,22 @@ const StopMarker = ({ stop, color }: { stop: Stop, color: string }) => {
 
 const RoutePolyline = ({ route }: { route: Route | null }) => {
   const map = useMap();
-  const [polyline, setPolyline] = useState<google.maps.Polyline | null>(null);
 
   useEffect(() => {
-    if (!map || !route) {
-      if (polyline) {
-        polyline.setMap(null);
-      }
-      return;
-    }
+    if (!map || !route) return;
 
-    if (polyline) {
-      polyline.setMap(null);
-    }
-    
-    const newPolyline = new google.maps.Polyline({
+    const polyline = new google.maps.Polyline({
       path: route.path,
       strokeColor: route.color,
       strokeOpacity: 0.8,
       strokeWeight: 5,
     });
     
-    newPolyline.setMap(map);
-    setPolyline(newPolyline);
+    polyline.setMap(map);
     
     return () => {
-      newPolyline.setMap(null);
+      polyline.setMap(null);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, route]);
 
   return null;
