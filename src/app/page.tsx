@@ -2,7 +2,7 @@
 
 import AppHeader from '@/components/app-header';
 import FeatureGrid from '@/components/feature-grid';
-import { Sidebar, SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 export default function Home() {
   return (
