@@ -1,88 +1,44 @@
 'use client';
-import { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
-
-import type { Route } from '@/lib/types';
-import { useBusData } from '@/hooks/use-bus-data';
-
-import {
-  Sidebar,
-  SidebarInset,
-  SidebarProvider,
-} from '@/components/ui/sidebar';
-import { Skeleton } from '@/components/ui/skeleton';
-import SidebarContent from '@/components/sidebar-content';
-import AppHeader from '@/components/app-header';
-import MapsApiProvider from '@/lib/maps-api-provider';
-
-// Dynamically import the MapView component to avoid SSR issues with Google Maps
-const MapView = dynamic(() => import('@/components/map-view'), {
-  ssr: false,
-  loading: () => <Skeleton className="h-full w-full" />,
-});
+import { Search, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import CategoryGrid from '@/components/category-grid';
+import PromoBanners from '@/components/promo-banners';
 
 export default function Home() {
-  const { buses, routes } = useBusData();
-  const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-
-  useEffect(() => {
-    let watchId: number;
-    if (navigator.geolocation) {
-      watchId = navigator.geolocation.watchPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          setUserLocation({ lat: latitude, lng: longitude });
-        },
-        (error) => {
-          console.error("Error getting user location:", error);
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 5000,
-          maximumAge: 0,
-        }
-      );
-    }
-
-    return () => {
-      if (navigator.geolocation && watchId) {
-        navigator.geolocation.clearWatch(watchId);
-      }
-    };
-  }, []);
-
-  const selectedRoute =
-    routes.find((route) => route.id === selectedRouteId) || null;
-
-  const handleRouteSelect = (id: string) => {
-    setSelectedRouteId(id === selectedRouteId ? null : id);
-  };
-
   return (
-    <SidebarProvider>
-      <div className="flex h-dvh w-full flex-col bg-background">
-        <AppHeader />
-        <div className="flex flex-1 overflow-hidden">
-          <Sidebar>
-            <SidebarContent
-              routes={routes}
-              selectedRouteId={selectedRouteId}
-              onRouteSelect={handleRouteSelect}
+    <main className="container mx-auto px-4 py-8">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-2xl font-bold text-foreground">
+          What are you looking for?
+        </h2>
+        <div className="mt-4 flex items-center gap-4">
+          <div className="relative flex-grow">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              placeholder="Search for Health Drinks"
+              className="pl-10"
             />
-          </Sidebar>
-          <SidebarInset>
-            <MapsApiProvider>
-              <MapView
-                buses={buses}
-                routes={routes}
-                selectedRoute={selectedRoute}
-                userLocation={userLocation}
-              />
-            </MapsApiProvider>
-          </SidebarInset>
+          </div>
+          <Button>
+            <Search className="md:hidden" />
+            <span className="hidden md:inline">Search</span>
+          </Button>
+        </div>
+        <div className="mt-2 text-sm text-foreground flex items-center justify-end gap-2">
+            <FileText className="h-4 w-4 text-muted-foreground" />
+            <span>Order with prescription.</span>
+            <a href="#" className="font-bold text-primary hover:underline">UPLOAD NOW</a>
+        </div>
+
+        <div className="mt-8">
+            <CategoryGrid />
+        </div>
+
+        <div className="mt-12">
+            <PromoBanners />
         </div>
       </div>
-    </SidebarProvider>
+    </main>
   );
 }
