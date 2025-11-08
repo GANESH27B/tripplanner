@@ -63,7 +63,31 @@ const translations: Translations = {
   route: {
     en: 'Route',
     hi: 'मार्ग'
-  }
+  },
+  searchBusStopNearMe: {
+    en: 'Search for Bus Stop Near Me',
+    hi: 'मेरे पास बस स्टॉप खोजें',
+  },
+  searchBusesBetweenTwoLocations: {
+    en: 'Search For Buses Between Two Locations',
+    hi: 'दो स्थानों के बीच बसें खोजें',
+  },
+  trackBusByReservation: {
+    en: 'Track Bus By Reservation Service Number',
+    hi: 'आरक्षण सेवा नंबर द्वारा बस ट्रैक करें',
+  },
+  trackBusByVehicle: {
+    en: 'Track Bus By Vehicle Number',
+    hi: 'वाहन संख्या द्वारा बस ट्रैक करें',
+  },
+  emergency: {
+    en: 'Emergency',
+    hi: 'आपातकाल',
+  },
+  myFavourites: {
+    en: 'My Favourites',
+    hi: 'मेरे पसंदीदा',
+  },
 };
 
 interface LanguageContextType {
