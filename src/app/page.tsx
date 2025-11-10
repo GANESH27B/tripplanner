@@ -365,11 +365,12 @@ export default function Home() {
                         />
                         { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
                           <Card className='absolute z-10 mt-1 w-full'>
-                            { isFromSuggestionLoading ? <p className='p-2 text-sm text-muted-foreground'>Loading...</p> :
+                            { 
                               fromSuggestions.map(s => (
                                 <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                               ))
                             }
+                            { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
                           </Card>
                         }
                       </div>
@@ -382,11 +383,12 @@ export default function Home() {
                         />
                          { (toSuggestions.length > 0 || isToSuggestionLoading) &&
                           <Card className='absolute z-10 mt-1 w-full'>
-                            { isToSuggestionLoading ? <p className='p-2 text-sm text-muted-foreground'>Loading...</p> :
+                            { 
                               toSuggestions.map(s => (
                                 <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                               ))
                             }
+                             { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
                           </Card>
                         }
                       </div>
