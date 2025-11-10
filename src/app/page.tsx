@@ -49,13 +49,6 @@ const offers = [
   },
 ];
 
-const topRoutes = [
-  { from: 'Delhi', to: 'Manali' },
-  { from: 'Bangalore', to: 'Goa' },
-  { from: 'Hyderabad', to: 'Bangalore' },
-  { from: 'Delhi', to: 'Chandigarh' },
-];
-
 const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
 
 const locations = [
@@ -280,28 +273,22 @@ export default function Home() {
                 <Card>
                   <div className="p-4">
                     <h3 className="mb-4 text-lg font-semibold">
-                      Popular Routes
+                      Find a Route
                     </h3>
-                    <div className="space-y-3">
-                      {topRoutes.map((route, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center justify-between rounded-lg bg-white p-3 shadow-sm"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="rounded-full bg-primary/10 p-2">
-                              <Bus className="h-5 w-5 text-primary" />
-                            </div>
-                            <div>
-                              <p className="font-medium">{route.from}</p>
-                              <p className="text-sm text-muted-foreground">
-                                to {route.to}
-                              </p>
-                            </div>
-                          </div>
-                          <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                        </div>
-                      ))}
+                    <div className="space-y-4">
+                      <div className="relative">
+                         <Input
+                          placeholder="From"
+                          className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                        />
+                      </div>
+                       <div className="relative">
+                        <Input
+                          placeholder="To"
+                          className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                        />
+                      </div>
+                      <Button className="w-full h-12 text-base">Search</Button>
                     </div>
                   </div>
                 </Card>
