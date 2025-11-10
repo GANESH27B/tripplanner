@@ -12,7 +12,6 @@ import {
   MapPin,
   LocateFixed,
   CircleDot,
-  Circle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -365,11 +364,11 @@ export default function Home() {
                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-semibold shadow-md ">
                                 {point.name}
                               </div>
-                              {index === 0 ? (
-                                <CircleDot className="h-7 w-7 text-green-600 drop-shadow-md" />
-                              ) : (
-                                <Circle className="h-7 w-7 text-red-600 drop-shadow-md" />
-                              )}
+                              <CircleDot
+                                className={`h-7 w-7 drop-shadow-md ${
+                                  index === 0 ? 'text-green-600' : 'text-red-600'
+                                }`}
+                              />
                             </div>
                           </AdvancedMarker>
                         ))}
