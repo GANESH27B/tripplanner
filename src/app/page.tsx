@@ -156,20 +156,17 @@ export default function Home() {
   const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
 
 
+  const getLocalSuggestions = (query: string) => {
+    if (!query) return [];
+    return locations.filter(loc => loc.name.toLowerCase().includes(query.toLowerCase())).map(loc => loc.name);
+  }
+
   const debouncedFrom = useDebounce(from, 300);
   const debouncedTo = useDebounce(to, 300);
 
   useEffect(() => {
     if (debouncedFrom) {
-      setIsFromSuggestionLoading(true);
-      generateLocationSuggestions({ query: debouncedFrom }).then(result => {
-        setFromSuggestions(result.suggestions);
-      }).catch(error => {
-        console.error("Failed to fetch from suggestions:", error);
-        setFromSuggestions([]);
-      }).finally(() => {
-        setIsFromSuggestionLoading(false);
-      });
+      setFromSuggestions(getLocalSuggestions(debouncedFrom));
     } else {
       setFromSuggestions([]);
     }
@@ -177,15 +174,7 @@ export default function Home() {
 
   useEffect(() => {
     if (debouncedTo) {
-      setIsToSuggestionLoading(true);
-      generateLocationSuggestions({ query: debouncedTo }).then(result => {
-        setToSuggestions(result.suggestions);
-      }).catch(error => {
-        console.error("Failed to fetch to suggestions:", error);
-        setToSuggestions([]);
-      }).finally(() => {
-        setIsToSuggestionLoading(false);
-      });
+      setToSuggestions(getLocalSuggestions(debouncedTo));
     } else {
       setToSuggestions([]);
     }
