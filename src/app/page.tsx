@@ -10,6 +10,7 @@ import {
   Hotel,
   ChevronRight,
   MapPin,
+  LocateFixed,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -21,6 +22,7 @@ import {
   APIProvider,
   Map as GoogleMap,
   AdvancedMarker,
+  useMap,
 } from '@vis.gl/react-google-maps';
 import { useEffect, useState } from 'react';
 
@@ -117,6 +119,28 @@ function useUserLocation() {
   }, []);
 
   return { location, error };
+}
+
+function LocationButton({ userLocation }: { userLocation: { lat: number; lng: number } | null }) {
+  const map = useMap();
+  const goToUserLocation = () => {
+    if (userLocation && map) {
+      map.panTo(userLocation);
+      map.setZoom(12);
+    }
+  };
+
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={goToUserLocation}
+      className="absolute bottom-4 right-4 z-10 bg-white shadow-md"
+      aria-label="Go to my location"
+    >
+      <LocateFixed className="h-5 w-5" />
+    </Button>
+  );
 }
 
 export default function Home() {
@@ -284,7 +308,7 @@ export default function Home() {
               </div>
               <div className="md:col-span-2">
                 <Card className="overflow-hidden">
-                  <div className="h-[400px] w-full">
+                  <div className="relative h-[400px] w-full">
                     <APIProvider
                       apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
                     >
@@ -294,6 +318,7 @@ export default function Home() {
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}
                         disableDefaultUI={true}
+                        className="h-full w-full"
                       >
                         {userLocation && (
                           <AdvancedMarker position={userLocation}>
@@ -315,6 +340,7 @@ export default function Home() {
                           </AdvancedMarker>
                         ))}
                       </GoogleMap>
+                       <LocationButton userLocation={userLocation} />
                     </APIProvider>
                   </div>
                 </Card>
