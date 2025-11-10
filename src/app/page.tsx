@@ -11,6 +11,8 @@ import {
   ChevronRight,
   MapPin,
   LocateFixed,
+  CircleDot,
+  Circle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -136,11 +138,34 @@ function LocationButton({ userLocation }: { userLocation: { lat: number; lng: nu
   );
 }
 
+type RoutePoint = {
+  id: string;
+  name: string;
+  position: { lat: number; lng: number };
+};
+
 export default function Home() {
   const { location: userLocation } = useUserLocation();
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [routePoints, setRoutePoints] = useState<RoutePoint[]>([]);
+
   const getImage = (id: string) =>
     PlaceHolderImages.find((img) => img.id === id)?.imageUrl ||
     'https://placehold.co/600x400';
+  
+  const handleRouteSearch = () => {
+    // Simple mock search, find locations that include the search terms
+    const fromLocation = locations.find(loc => loc.name.toLowerCase().includes(from.toLowerCase()));
+    const toLocation = locations.find(loc => loc.name.toLowerCase().includes(to.toLowerCase()));
+
+    const points: RoutePoint[] = [];
+    if(fromLocation) points.push(fromLocation);
+    if(toLocation) points.push(toLocation);
+
+    setRoutePoints(points);
+  };
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
@@ -280,15 +305,19 @@ export default function Home() {
                          <Input
                           placeholder="From"
                           className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                          value={from}
+                          onChange={(e) => setFrom(e.target.value)}
                         />
                       </div>
                        <div className="relative">
                         <Input
                           placeholder="To"
                           className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                           value={to}
+                          onChange={(e) => setTo(e.target.value)}
                         />
                       </div>
-                      <Button className="w-full h-12 text-base">Search</Button>
+                      <Button className="w-full h-12 text-base" onClick={handleRouteSearch}>Search</Button>
                     </div>
                   </div>
                 </Card>
@@ -300,7 +329,7 @@ export default function Home() {
                       apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
                     >
                       <GoogleMap
-                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID!}
+                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
                         defaultCenter={INDIA_CENTER}
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}
@@ -323,6 +352,24 @@ export default function Home() {
                                 {location.name}
                               </div>
                               <MapPin className="h-7 w-7 text-primary drop-shadow-md" />
+                            </div>
+                          </AdvancedMarker>
+                        ))}
+                         {routePoints.map((point, index) => (
+                          <AdvancedMarker
+                            key={`route-${point.id}`}
+                            position={point.position}
+                            title={point.name}
+                          >
+                            <div className="group relative">
+                               <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-semibold shadow-md ">
+                                {point.name}
+                              </div>
+                              {index === 0 ? (
+                                <CircleDot className="h-7 w-7 text-green-600 drop-shadow-md" />
+                              ) : (
+                                <Circle className="h-7 w-7 text-red-600 drop-shadow-md" />
+                              )}
                             </div>
                           </AdvancedMarker>
                         ))}
