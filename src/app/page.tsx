@@ -164,6 +164,10 @@ export default function Home() {
       setIsFromSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedFrom }).then(result => {
         setFromSuggestions(result.suggestions);
+      }).catch(error => {
+        console.error("Failed to fetch from suggestions:", error);
+        setFromSuggestions([]);
+      }).finally(() => {
         setIsFromSuggestionLoading(false);
       });
     } else {
@@ -176,6 +180,10 @@ export default function Home() {
       setIsToSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedTo }).then(result => {
         setToSuggestions(result.suggestions);
+      }).catch(error => {
+        console.error("Failed to fetch to suggestions:", error);
+        setToSuggestions([]);
+      }).finally(() => {
         setIsToSuggestionLoading(false);
       });
     } else {
@@ -387,7 +395,7 @@ export default function Home() {
                       apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
                     >
                       <GoogleMap
-                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID!}
+                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
                         defaultCenter={INDIA_CENTER}
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}
