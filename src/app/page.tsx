@@ -161,12 +161,21 @@ export default function Home() {
     return locations.filter(loc => loc.name.toLowerCase().includes(query.toLowerCase())).map(loc => loc.name);
   }
 
-  const debouncedFrom = useDebounce(from, 300);
-  const debouncedTo = useDebounce(to, 300);
+  const debouncedFrom = useDebounce(from, 500);
+  const debouncedTo = useDebounce(to, 500);
 
   useEffect(() => {
     if (debouncedFrom) {
-      setFromSuggestions(getLocalSuggestions(debouncedFrom));
+      const localSuggestions = getLocalSuggestions(debouncedFrom);
+      setFromSuggestions(localSuggestions);
+      setIsFromSuggestionLoading(true);
+      generateLocationSuggestions({ query: debouncedFrom })
+        .then(res => {
+          const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
+          setFromSuggestions(prev => [...prev, ...aiSuggestions]);
+        })
+        .catch(error => console.error("Error fetching AI suggestions:", error))
+        .finally(() => setIsFromSuggestionLoading(false));
     } else {
       setFromSuggestions([]);
     }
@@ -174,7 +183,16 @@ export default function Home() {
 
   useEffect(() => {
     if (debouncedTo) {
-      setToSuggestions(getLocalSuggestions(debouncedTo));
+      const localSuggestions = getLocalSuggestions(debouncedTo);
+      setToSuggestions(localSuggestions);
+      setIsToSuggestionLoading(true);
+      generateLocationSuggestions({ query: debouncedTo })
+        .then(res => {
+          const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
+          setToSuggestions(prev => [...prev, ...aiSuggestions]);
+        })
+        .catch(error => console.error("Error fetching AI suggestions:", error))
+        .finally(() => setIsToSuggestionLoading(false));
     } else {
       setToSuggestions([]);
     }
