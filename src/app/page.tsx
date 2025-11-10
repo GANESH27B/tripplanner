@@ -25,7 +25,9 @@ import {
   AdvancedMarker,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { generateLocationSuggestions } from '@/ai/flows/location-suggestion-flow';
+import { useDebounce } from '@/hooks/use-debounce';
 
 const offers = [
   {
@@ -148,6 +150,39 @@ export default function Home() {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [routePoints, setRoutePoints] = useState<RoutePoint[]>([]);
+  const [fromSuggestions, setFromSuggestions] = useState<string[]>([]);
+  const [toSuggestions, setToSuggestions] = useState<string[]>([]);
+  const [isFromSuggestionLoading, setIsFromSuggestionLoading] = useState(false);
+  const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
+
+
+  const debouncedFrom = useDebounce(from, 300);
+  const debouncedTo = useDebounce(to, 300);
+
+  useEffect(() => {
+    if (debouncedFrom) {
+      setIsFromSuggestionLoading(true);
+      generateLocationSuggestions({ query: debouncedFrom }).then(result => {
+        setFromSuggestions(result.suggestions);
+        setIsFromSuggestionLoading(false);
+      });
+    } else {
+      setFromSuggestions([]);
+    }
+  }, [debouncedFrom]);
+
+  useEffect(() => {
+    if (debouncedTo) {
+      setIsToSuggestionLoading(true);
+      generateLocationSuggestions({ query: debouncedTo }).then(result => {
+        setToSuggestions(result.suggestions);
+        setIsToSuggestionLoading(false);
+      });
+    } else {
+      setToSuggestions([]);
+    }
+  }, [debouncedTo]);
+
 
   const getImage = (id: string) =>
     PlaceHolderImages.find((img) => img.id === id)?.imageUrl ||
@@ -163,8 +198,14 @@ export default function Home() {
     if(toLocation) points.push(toLocation);
 
     setRoutePoints(points);
+    setFromSuggestions([]);
+    setToSuggestions([]);
   };
 
+  const handleSuggestionClick = (setter: (val: string) => void, suggestion: string, suggestionSetter: (val: string[]) => void) => {
+    setter(suggestion);
+    suggestionSetter([]);
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
@@ -307,6 +348,15 @@ export default function Home() {
                           value={from}
                           onChange={(e) => setFrom(e.target.value)}
                         />
+                        { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
+                          <Card className='absolute z-10 mt-1 w-full'>
+                            { isFromSuggestionLoading ? <p className='p-2 text-sm text-muted-foreground'>Loading...</p> :
+                              fromSuggestions.map(s => (
+                                <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                              ))
+                            }
+                          </Card>
+                        }
                       </div>
                        <div className="relative">
                         <Input
@@ -315,6 +365,15 @@ export default function Home() {
                            value={to}
                           onChange={(e) => setTo(e.target.value)}
                         />
+                         { (toSuggestions.length > 0 || isToSuggestionLoading) &&
+                          <Card className='absolute z-10 mt-1 w-full'>
+                            { isToSuggestionLoading ? <p className='p-2 text-sm text-muted-foreground'>Loading...</p> :
+                              toSuggestions.map(s => (
+                                <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                              ))
+                            }
+                          </Card>
+                        }
                       </div>
                       <Button className="w-full h-12 text-base" onClick={handleRouteSearch}>Search</Button>
                     </div>
@@ -328,7 +387,7 @@ export default function Home() {
                       apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
                     >
                       <GoogleMap
-                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
+                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID!}
                         defaultCenter={INDIA_CENTER}
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}
