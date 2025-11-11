@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Bot, Send, User, Loader, Sparkles } from 'lucide-react';
 import { generateTouristItinerary } from '@/ai/flows/tourist-itinerary-generation';
 import { busData } from '@/lib/data';
@@ -28,6 +28,7 @@ export default function ItineraryPlanner() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,13 +45,17 @@ export default function ItineraryPlanner() {
         destinations: input,
         busSchedules,
       });
-
+      
       let formattedItinerary = `### ${result.summary}\n\n`;
-      result.itinerary.forEach(step => {
-        formattedItinerary += `**Step ${step.step}: ${step.action}**\n`;
-        formattedItinerary += `${step.details}\n`;
-        formattedItinerary += `*Duration: ${step.duration}*\n\n`;
-      });
+      
+      if (result.itinerary && result.itinerary.length > 0) {
+        result.itinerary.forEach(step => {
+            formattedItinerary += `**Step ${step.step}: ${step.action}**\n`;
+            formattedItinerary += `${step.details}\n`;
+            formattedItinerary += `*Duration: ${step.duration}*\n\n`;
+        });
+      }
+
 
       const assistantMessage: Message = {
         role: 'assistant',
@@ -68,6 +73,16 @@ export default function ItineraryPlanner() {
       setIsLoading(false);
     }
   };
+  
+   useEffect(() => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [messages]);
+
 
   return (
     <Card className="flex h-full flex-col border-0 shadow-none">
@@ -79,7 +94,7 @@ export default function ItineraryPlanner() {
         <CardDescription>{t('itinerary_planner.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
-        <ScrollArea className="flex-1 pr-4">
+        <ScrollArea className="flex-1 pr-4" ref={scrollAreaRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div

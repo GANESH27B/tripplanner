@@ -32,7 +32,7 @@ const ItineraryStepSchema = z.object({
 
 const TouristItineraryOutputSchema = z.object({
   itinerary: z.array(ItineraryStepSchema).describe('A suggested itinerary of bus routes, including route numbers and estimated travel times.'),
-  summary: z.string().describe('A brief summary of the overall trip.'),
+  summary: z.string().describe('A brief summary of the overall trip. If no route is possible, explain why and list the available route areas.'),
 });
 export type TouristItineraryOutput = z.infer<typeof TouristItineraryOutputSchema>;
 
@@ -46,16 +46,25 @@ const prompt = ai.definePrompt({
   output: {schema: TouristItineraryOutputSchema},
   prompt: `You are an expert travel assistant specializing in public transportation in India, especially bus routes.
 
-You will use the provided destinations and bus schedules to create an efficient itinerary.
-The itinerary should minimize travel time and transfers. Be very concise.
-Analyze the user's request and the provided bus schedules to generate a step-by-step itinerary.
+Your task is to create an efficient travel itinerary based on the user's desired destinations and the provided bus schedules.
 
-Destinations: {{{destinations}}}
+1.  **Analyze the Request**: Carefully examine the user's destinations and the available bus schedules.
+2.  **Generate Itinerary**: If a valid route can be constructed, create a step-by-step itinerary that minimizes travel time and transfers. Be concise and clear. For each step, provide the action, details, duration, and the `busId` if a bus is taken.
+3.  **Handle Impossible Routes**: If it's not possible to create an itinerary with the given bus schedules (e.g., the destination is outside the service area), you MUST NOT invent a route. Instead, you MUST:
+    a. Politely inform the user that a route cannot be created with the available data.
+    b. Briefly explain why (e.g., "The destination is outside our current service area.").
+    c. List the general areas or cities that ARE covered by the provided bus schedules to be helpful.
+    d. The 'itinerary' array should be empty in this case.
+4.  **Provide a Summary**: Always include a brief summary of the trip. If the trip is impossible, the summary should explain the situation as described in step 3.
 
-Here are the available bus routes and their schedules:
+**User's Desired Destinations**: {{{destinations}}}
+
+**Available Bus Routes and Schedules (JSON data)**:
+\`\`\`json
 {{{busSchedules}}}
+\`\`\`
 
-Based on the above, provide a detailed itinerary as a series of steps. Each step should include the action, details, duration, and busId if a bus is taken. Also provide a short summary of the trip.
+Based on the above, generate a detailed itinerary or an explanation if it's not possible.
 `,
 });
 
