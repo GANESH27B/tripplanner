@@ -204,9 +204,8 @@ export default function Home() {
     'https://placehold.co/600x400';
   
   const handleRouteSearch = () => {
-    // Simple mock search, find locations that include the search terms
-    const fromLocation = locations.find(loc => loc.name.toLowerCase().includes(from.toLowerCase()));
-    const toLocation = locations.find(loc => loc.name.toLowerCase().includes(to.toLowerCase()));
+    const fromLocation = locations.find(loc => loc.name.toLowerCase() === from.toLowerCase());
+    const toLocation = locations.find(loc => loc.name.toLowerCase() === to.toLowerCase());
 
     const points: RoutePoint[] = [];
     if(fromLocation) points.push(fromLocation);
