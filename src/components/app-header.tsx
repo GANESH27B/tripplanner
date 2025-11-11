@@ -74,12 +74,6 @@ export default function AppHeader() {
           >
             <TicketPercent className="mr-2 h-5 w-5" /> {t('header.offers')}
           </Button>
-          <Button
-            variant="link"
-            className="text-base font-medium text-slate-700"
-          >
-            <Ticket className="mr-2 h-5 w-5" /> {t('header.track_ticket')}
-          </Button>
         </nav>
         <div className="flex items-center gap-2">
           <Button
