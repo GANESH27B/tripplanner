@@ -218,9 +218,15 @@ export default function Home() {
     if (window.google && window.google.maps) {
         const geocoder = new window.google.maps.Geocoder();
         try {
-            const results = await geocoder.geocode({ address: `${address}, India` });
-            if (results && results.results[0]) {
-                const { lat, lng } = results.results[0].geometry.location;
+            const geocodePromise = new Promise<{ results: google.maps.GeocoderResult[]; status: google.maps.GeocoderStatus }>((resolve) => {
+              geocoder.geocode({ address: `${address}, India` }, (results, status) => {
+                resolve({ results: results || [], status });
+              });
+            });
+            const { results, status } = await geocodePromise;
+            
+            if (status === 'OK' && results[0]) {
+                const { lat, lng } = results[0].geometry.location;
                 return {
                     id: address.toLowerCase().replace(/ /g, '-'),
                     name: address,
@@ -308,13 +314,30 @@ export default function Home() {
                       <Input
                         placeholder="Leaving From"
                         className="h-14 w-full rounded-lg bg-slate-100 pl-12 text-base"
+                        value={from}
+                        onChange={(e) => setFrom(e.target.value)}
                       />
+                       { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
+                          <Card className='absolute z-10 mt-1 w-full'>
+                            { 
+                              fromSuggestions.map(s => (
+                                <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                              ))
+                            }
+                            { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                          </Card>
+                        }
                     </div>
 
                     <Button
                       variant="outline"
                       size="icon"
                       className="mx-auto h-10 w-10 shrink-0 rounded-full border-2"
+                      onClick={() => {
+                        const temp = from;
+                        setFrom(to);
+                        setTo(temp);
+                      }}
                     >
                       <ArrowRightLeft className="h-5 w-5 text-muted-foreground" />
                     </Button>
@@ -324,7 +347,19 @@ export default function Home() {
                       <Input
                         placeholder="Going To"
                         className="h-14 w-full rounded-lg bg-slate-100 pl-12 text-base"
+                        value={to}
+                        onChange={(e) => setTo(e.target.value)}
                       />
+                       { (toSuggestions.length > 0 || isToSuggestionLoading) &&
+                          <Card className='absolute z-10 mt-1 w-full'>
+                            { 
+                              toSuggestions.map(s => (
+                                <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                              ))
+                            }
+                             { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                          </Card>
+                        }
                     </div>
                   </div>
                   <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-4">
@@ -348,7 +383,8 @@ export default function Home() {
                     >
                       Tomorrow
                     </Button>
-                    <Button className="h-12 bg-primary px-8 text-lg hover:bg-primary/90">
+                    <Button className="h-12 bg-primary px-8 text-lg hover:bg-primary/90" onClick={handleRouteSearch} disabled={isRouteLoading}>
+                      {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                       Search <ChevronRight className="ml-1 h-6 w-6" />
                     </Button>
                   </div>
