@@ -30,29 +30,6 @@ import { useTranslation } from '@/lib/i18n';
 import { useRouter } from 'next/navigation';
 import { busData } from '@/lib/data';
 
-const offers = [
-  {
-    imageId: 'offer-scorpio',
-    code: 'GRANDWIN',
-    title: 'Win Scorpio, iPhone 17 Pro, PS5 and more',
-  },
-  {
-    imageId: 'offer-grandsale',
-    code: 'GRANDSALE',
-    title: 'Get 50% OFF* on Bus Bookings',
-  },
-  {
-    imageId: 'offer-rbl',
-    code: 'ABHIRBLB',
-    title: 'Flat ₹300* off on Bus Booking',
-  },
-  {
-    imageId: 'offer-au',
-    code: 'BUSAU200',
-    title: 'Save upto ₹200 on AU Cre...',
-  },
-];
-
 const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
 
 const locations = [
@@ -183,7 +160,6 @@ export default function Home() {
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
           setFromSuggestions(localSuggestions);
-          // Don't show toast for overload errors, just fail silently
         })
         .finally(() => setIsFromSuggestionLoading(false));
     } else {
@@ -204,7 +180,6 @@ export default function Home() {
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
           setToSuggestions(localSuggestions);
-           // Don't show toast for overload errors, just fail silently
         })
         .finally(() => setIsToSuggestionLoading(false));
     } else {
@@ -465,3 +440,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
