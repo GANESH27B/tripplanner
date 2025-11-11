@@ -129,8 +129,11 @@ type RoutePoint = {
   position: { lat: number; lng: number };
 };
 
-const FeatureCard = ({ icon, title }: { icon: React.ReactNode; title: string }) => (
-  <Card className="flex flex-col items-center justify-center p-6 text-center transition-transform hover:scale-105 hover:shadow-lg cursor-pointer">
+const FeatureCard = ({ icon, title, onClick }: { icon: React.ReactNode; title: string, onClick?: () => void }) => (
+  <Card 
+    onClick={onClick}
+    className="flex flex-col items-center justify-center p-6 text-center transition-transform hover:scale-105 hover:shadow-lg cursor-pointer"
+    >
     <div className="mb-4 text-primary">{icon}</div>
     <p className="font-semibold text-foreground">{title}</p>
   </Card>
@@ -173,7 +176,7 @@ export default function Home() {
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
-          setFromSuggestions(localSuggestions);
+          setFromSuggestions(localSuggestions); // fallback to local
         })
         .finally(() => setIsFromSuggestionLoading(false));
     } else {
@@ -193,7 +196,7 @@ export default function Home() {
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
-          setToSuggestions(localSuggestions);
+          setToSuggestions(localSuggestions); // fallback to local
         })
         .finally(() => setIsToSuggestionLoading(false));
     } else {
@@ -336,24 +339,12 @@ export default function Home() {
         <section className="bg-slate-100 py-12" ref={searchSectionRef}>
           <div className="container mx-auto px-4">
              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
-                <div onClick={() => handleFeatureClick('nearby')}>
-                    <FeatureCard icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
-                </div>
-                 <div onClick={() => handleFeatureClick('between-locations')}>
-                    <FeatureCard icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
-                </div>
-                <div onClick={() => handleFeatureClick('reservation')}>
-                    <FeatureCard icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
-                </div>
-                <div onClick={() => handleFeatureClick('vehicle')}>
-                    <FeatureCard icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
-                </div>
-                <div onClick={() => handleFeatureClick('emergency')}>
-                    <FeatureCard icon={<Phone className="w-10 h-10" />} title="Emergency" />
-                </div>
-                <div onClick={() => handleFeatureClick('favourites')}>
-                    <FeatureCard icon={<Star className="w-10 h-10" />} title="My Favourites" />
-                </div>
+                <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
+                <FeatureCard onClick={() => handleFeatureClick('between-locations')} icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
+                <FeatureCard onClick={() => handleFeatureClick('reservation')} icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
+                <FeatureCard onClick={() => handleFeatureClick('vehicle')} icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
+                <FeatureCard onClick={() => handleFeatureClick('emergency')} icon={<Phone className="w-10 h-10" />} title="Emergency" />
+                <FeatureCard onClick={() => handleFeatureClick('favourites')} icon={<Star className="w-10 h-10" />} title="My Favourites" />
               </div>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
@@ -496,5 +487,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
