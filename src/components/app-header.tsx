@@ -11,13 +11,15 @@ import {
 } from 'lucide-react';
 import { Button } from './ui/button';
 import LanguageSwitcher from './language-switcher';
+import { useTranslation } from '@/lib/i18n';
 
 export default function AppHeader() {
+  const { t } = useTranslation();
   return (
     <header className="flex h-20 shrink-0 items-center justify-between border-b bg-white px-4 shadow-sm md:px-6">
       <div className="flex items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
-           <span className="text-3xl font-bold text-red-600">abhibus</span>
+           <span className="text-2xl font-bold text-slate-800">{t('header.title')}</span>
         </Link>
         <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
           <Crown className="h-10 w-10 text-amber-400" />

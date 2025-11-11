@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Abhibus - Bus, Train, Flight Ticket Booking',
+  title: 'GoSmart Transit - Bus, Train, Flight Ticket Booking',
   description: 'India\'s Fastest Bus Ticket Booking Platform.',
 };
 

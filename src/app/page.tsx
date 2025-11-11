@@ -468,7 +468,7 @@ export default function Home() {
 
       <footer className="bg-slate-800 py-8 text-slate-300">
         <div className="container mx-auto px-4 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} abhibus. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} GoSmart Transit. All rights reserved.</p>
         </div>
       </footer>
     </div>
