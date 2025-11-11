@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, createContext, useContext, useEffect } from 'react';
@@ -41,11 +42,13 @@ const translations = {
     'homepage.find_route_title': 'Find a Route',
     'homepage.from_placeholder': 'Leaving From',
     'homepage.to_placeholder': 'Going To',
+    'homepage.find_bus_or_route_title': 'Find a Bus or Route',
+    'homepage.from_placeholder_bus': 'From / Bus #',
     'homepage.search_button': 'Search',
     'homepage.geocode_error_from': 'Could not find location for "{from}"',
     'homepage.geocode_error_to': 'Could not find location for "{to}"',
     'homepage.geocoding_error': 'Geocoding error',
-    'homepage.route_search_error': 'Please enter both a "From" and "To" location.',
+    'homepage.route_search_error': 'Please enter "From" & "To" locations, or a Bus # in the first field.',
     'homepage.copyright': '© {year} GoSmart Transit. All rights reserved.',
   },
   hi: {
@@ -86,11 +89,13 @@ const translations = {
     'homepage.find_route_title': 'एक मार्ग खोजें',
     'homepage.from_placeholder': 'कहाँ से',
     'homepage.to_placeholder': 'कहाँ तक',
+    'homepage.find_bus_or_route_title': 'बस या मार्ग खोजें',
+    'homepage.from_placeholder_bus': 'से / बस #',
     'homepage.search_button': 'खोजें',
     'homepage.geocode_error_from': '"{from}" के लिए स्थान नहीं मिल सका',
     'homepage.geocode_error_to': '"{to}" के लिए स्थान नहीं मिल सका',
     'homepage.geocoding_error': 'जियोकोडिंग त्रुटि',
-    'homepage.route_search_error': 'कृपया "कहाँ से" और "कहाँ तक" दोनों स्थान दर्ज करें।',
+    'homepage.route_search_error': 'कृपया "कहाँ से" और "कहाँ तक" स्थान दर्ज करें, या पहले फ़ील्ड में बस # दर्ज करें।',
     'homepage.copyright': '© {year} गोस्मार्ट ट्रांजिट। सर्वाधिकार सुरक्षित।',
   },
   ta: {
@@ -131,11 +136,13 @@ const translations = {
     'homepage.find_route_title': 'ஒரு வழியைக் கண்டுபிடி',
     'homepage.from_placeholder': 'புறப்படும் இடம்',
     'homepage.to_placeholder': 'செல்லும் இடம்',
+    'homepage.find_bus_or_route_title': 'ஒரு பஸ் அல்லது வழியைக் கண்டுபிடி',
+    'homepage.from_placeholder_bus': 'இருந்து / பஸ் #',
     'homepage.search_button': 'தேடு',
     'homepage.geocode_error_from': '"{from}"க்கான இருப்பிடத்தைக் கண்டுபிடிக்க முடியவில்லை',
     'homepage.geocode_error_to': '"{to}"க்கான இருப்பிடத்தைக் கண்டுபிடிக்க முடியவில்லை',
     'homepage.geocoding_error': 'ஜியோகோடிங் பிழை',
-    'homepage.route_search_error': 'தயவுசெய்து "புறப்படும் இடம்" மற்றும் "செல்லும் இடம்" இரண்டையும் உள்ளிடவும்.',
+    'homepage.route_search_error': '"இருந்து" & "செல்லும் இடம்" உள்ளிடவும், அல்லது முதல் புலத்தில் ஒரு பஸ் # ஐ உள்ளிடவும்.',
     'homepage.copyright': '© {year} கோஸ்மார்ட் டிரான்சிட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
   },
   te: {
@@ -176,11 +183,13 @@ const translations = {
     'homepage.find_route_title': 'మార్గం కనుగొనండి',
     'homepage.from_placeholder': 'నుండి',
     'homepage.to_placeholder': 'వరకు',
+    'homepage.find_bus_or_route_title': 'బస్సు లేదా మార్గాన్ని కనుగొనండి',
+    'homepage.from_placeholder_bus': 'నుండి / బస్సు #',
     'homepage.search_button': 'వెతకండి',
     'homepage.geocode_error_from': '"{from}" కోసం స్థానం కనుగొనబడలేదు',
     'homepage.geocode_error_to': '"{to}" కోసం స్థానం కనుగొనబడలేదు',
     'homepage.geocoding_error': 'జియోకోడింగ్ లోపం',
-    'homepage.route_search_error': 'దయచేసి "నుండి" మరియు "వరకు" రెండింటినీ నమోదు చేయండి.',
+    'homepage.route_search_error': 'దయచేసి "నుండి" & "వరకు" స్థానాలను నమోదు చేయండి, లేదా మొదటి ఫీల్డ్‌లో బస్సు #ని నమోదు చేయండి.',
     'homepage.copyright': '© {year} గోస్మార్ట్ ట్రాన్సిట్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
   },
 };
@@ -227,3 +236,5 @@ export function useTranslation() {
   }
   return context;
 }
+
+    

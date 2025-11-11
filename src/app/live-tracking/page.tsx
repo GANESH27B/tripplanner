@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Bus, Route } from '@/lib/types';
 import {
   ResizableHandle,
@@ -13,11 +14,40 @@ import BusRoutes from '@/components/bus-routes';
 import ItineraryPlanner from '@/components/itinerary-planner';
 import { useTranslation } from '@/lib/i18n.tsx';
 import AppHeader from '@/components/app-header';
+import { useSearchParams } from 'next/navigation';
+import { busData } from '@/lib/data';
 
 export default function LiveTrackingPage() {
   const [selectedRoute, setSelectedRoute] = useState<Route | null>(null);
   const [selectedBus, setSelectedBus] = useState<Bus | null>(null);
   const { t } = useTranslation();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const routeId = searchParams.get('routeId');
+    const busId = searchParams.get('busId');
+
+    if (routeId) {
+      const route = busData.routes.find(r => r.id === routeId);
+      if (route) {
+        setSelectedRoute(route);
+      }
+    }
+
+    if (busId) {
+      const bus = busData.buses.find(b => b.id === busId);
+      if (bus) {
+        setSelectedBus(bus);
+        if (!selectedRoute || bus.routeId !== selectedRoute.id) {
+          const route = busData.routes.find(r => r.id === bus.routeId);
+          if (route) {
+            setSelectedRoute(route);
+          }
+        }
+      }
+    }
+  }, [searchParams, selectedRoute]);
+
 
   const handleRouteSelect = (route: Route) => {
     setSelectedRoute(route);
@@ -27,9 +57,10 @@ export default function LiveTrackingPage() {
   const handleBusSelect = (bus: Bus) => {
     setSelectedBus(bus);
     if (bus.routeId !== selectedRoute?.id) {
-      // Find and select the route for this bus if it's not already selected
-      // This part requires access to the full route list. Assuming busData is imported in BusRoutes
-      // and can be accessed or passed up. For now, we'll just set the bus.
+      const route = busData.routes.find(r => r.id === bus.routeId);
+       if (route) {
+         setSelectedRoute(route);
+       }
     }
   };
 
@@ -72,3 +103,5 @@ export default function LiveTrackingPage() {
     </div>
   );
 }
+
+    

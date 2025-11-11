@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -8,6 +9,7 @@ import {
   LocateFixed,
   CircleDot,
   Loader2,
+  Bus,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -25,6 +27,8 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { useToast } from '@/hooks/use-toast';
 import Directions from '@/components/directions';
 import { useTranslation } from '@/lib/i18n';
+import { useRouter } from 'next/navigation';
+import { busData } from '@/lib/data';
 
 const offers = [
   {
@@ -146,6 +150,7 @@ type RoutePoint = {
 export default function Home() {
   const { t } = useTranslation();
   const { location: userLocation } = useUserLocation();
+  const router = useRouter();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [routePoints, setRoutePoints] = useState<RoutePoint[]>([]);
@@ -247,6 +252,16 @@ export default function Home() {
   };
   
   const handleRouteSearch = async () => {
+    // Handle bus number search
+    const foundBus = busData.buses.find(bus => bus.id.toLowerCase() === from.toLowerCase());
+    if (foundBus) {
+      const foundRoute = busData.routes.find(route => route.id === foundBus.routeId);
+      if (foundRoute) {
+        router.push(`/live-tracking?routeId=${foundRoute.id}&busId=${foundBus.id}`);
+        return;
+      }
+    }
+    
     if (!from || !to) {
         toast({ variant: 'destructive', title: t('homepage.route_search_error') });
         return;
@@ -312,13 +327,16 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
               <Card className="mb-6 p-4">
-                <h3 className="mb-4 text-center text-lg font-semibold text-foreground">
-                  {t('homepage.find_route_title')}
-                </h3>
+                 <div className="flex items-center justify-center mb-4">
+                  <Bus className="mr-2 h-6 w-6 text-primary" />
+                  <h3 className="text-center text-lg font-semibold text-foreground">
+                    {t('homepage.find_bus_or_route_title')}
+                  </h3>
+                </div>
                 <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                   <div className="relative col-span-1 sm:col-span-4">
                     <Input
-                      placeholder={t('homepage.from_placeholder')}
+                      placeholder={t('homepage.from_placeholder_bus')}
                       className="h-12 w-full rounded-lg bg-white pl-4 text-base"
                       value={from}
                       onChange={(e) => setFrom(e.target.value)}
@@ -342,7 +360,7 @@ export default function Home() {
                     onClick={() => {
                       const temp = from;
                       setFrom(to);
-setTo(temp);
+                      setTo(temp);
                     }}
                   >
                     <ArrowRightLeft className="h-5 w-5 text-muted-foreground" />
@@ -447,3 +465,5 @@ setTo(temp);
     </div>
   );
 }
+
+    
