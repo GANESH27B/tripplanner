@@ -41,6 +41,7 @@ const BusRoutes = forwardRef((
     { stop: any; route: any; distance: number }[]
   >([])
   const [isLocating, setIsLocating] = useState(false)
+  const [showNearby, setShowNearby] = useState(false);
   const { t } = useTranslation()
   const [searchTerm, setSearchTerm] = useState('')
   const { toast } = useToast()
@@ -49,6 +50,7 @@ const BusRoutes = forwardRef((
     setIsLocating(true)
     setNearbyStops([])
     setSearchTerm('')
+    setShowNearby(true);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -82,6 +84,7 @@ const BusRoutes = forwardRef((
             description: 'Please ensure you have enabled location services for this site.',
           })
           setIsLocating(false)
+          setShowNearby(false);
         }
       )
     } else {
@@ -91,6 +94,7 @@ const BusRoutes = forwardRef((
         description: 'Your browser does not support geolocation.',
       })
       setIsLocating(false)
+      setShowNearby(false);
     }
   }
 
@@ -120,6 +124,7 @@ const BusRoutes = forwardRef((
 
   const handleSearch = (term: string) => {
     setSearchTerm(term)
+    setShowNearby(false);
     if (!term) return
 
     const lowerCaseTerm = term.toLowerCase()
@@ -192,7 +197,7 @@ const BusRoutes = forwardRef((
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden p-4 pt-0">
         <ScrollArea className="h-full">
-          {(isLocating || nearbyStops.length > 0) && !searchTerm && (
+          {showNearby && !searchTerm && (
             <div className="mb-4">
               <h3 className="mb-2 px-2 text-sm font-semibold text-muted-foreground">
                 {t('nearby_stops.title')}
