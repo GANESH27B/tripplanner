@@ -30,6 +30,7 @@ import { useEffect, useState } from 'react';
 import { generateLocationSuggestions } from '@/ai/flows/location-suggestion-flow';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useToast } from '@/hooks/use-toast';
+import Directions from '@/components/directions';
 
 const offers = [
   {
@@ -255,9 +256,11 @@ export default function Home() {
     setToSuggestions([]);
 
     const points: RoutePoint[] = [];
-
+    let fromPoint: RoutePoint | null = null;
+    let toPoint: RoutePoint | null = null;
+    
     if (from) {
-        const fromPoint = await geocodeAddress(from);
+        fromPoint = await geocodeAddress(from);
         if (fromPoint) {
             points.push(fromPoint);
         } else {
@@ -266,7 +269,7 @@ export default function Home() {
     }
 
     if (to) {
-        const toPoint = await geocodeAddress(to);
+        toPoint = await geocodeAddress(to);
         if (toPoint) {
             points.push(toPoint);
         } else {
@@ -492,6 +495,12 @@ export default function Home() {
                             </div>
                           </AdvancedMarker>
                         ))}
+                        {routePoints.length === 2 && (
+                          <Directions
+                            origin={routePoints[0].position}
+                            destination={routePoints[1].position}
+                          />
+                        )}
                       </GoogleMap>
                        <LocationButton userLocation={userLocation} />
                     </APIProvider>
