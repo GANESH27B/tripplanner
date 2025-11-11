@@ -10,6 +10,10 @@ import {
   CircleDot,
   Loader2,
   Bus,
+  Search,
+  Ticket,
+  Phone,
+  Star,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -123,6 +127,14 @@ type RoutePoint = {
   name: string;
   position: { lat: number; lng: number };
 };
+
+const FeatureCard = ({ icon, title }: { icon: React.ReactNode; title: string }) => (
+  <Card className="flex flex-col items-center justify-center p-6 text-center transition-transform hover:scale-105 hover:shadow-lg cursor-pointer">
+    <div className="mb-4 text-primary">{icon}</div>
+    <p className="font-semibold text-foreground">{title}</p>
+  </Card>
+);
+
 
 export default function Home() {
   const { t } = useTranslation();
@@ -292,14 +304,15 @@ export default function Home() {
 
         <section className="bg-slate-100 py-12">
           <div className="container mx-auto px-4">
-            <div className="mb-6 text-center">
-              <h2 className="text-2xl font-bold text-foreground">
-                {t('homepage.top_routes_title')}
-              </h2>
-              <p className="text-muted-foreground">
-                {t('homepage.top_routes_subtitle')}
-              </p>
-            </div>
+             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+                <FeatureCard icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
+                <FeatureCard icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
+                <FeatureCard icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
+                <FeatureCard icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
+                <FeatureCard icon={<Phone className="w-10 h-10" />} title="Emergency" />
+                <FeatureCard icon={<Star className="w-10 h-10" />} title="My Favourites" />
+              </div>
+
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
               <Card className="mb-6 p-4">
                  <div className="flex items-center justify-center mb-4">
@@ -440,5 +453,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
