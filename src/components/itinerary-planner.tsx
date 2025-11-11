@@ -72,7 +72,7 @@ export default function ItineraryPlanner() {
         <CardDescription>{t('itinerary_planner.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
-        <ScrollArea className="flex-1 pr-4">
+        <ScrollArea className="flex-1 pr-4" type="auto">
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
