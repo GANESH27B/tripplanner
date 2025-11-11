@@ -8,6 +8,7 @@ import {
   User,
   Crown,
   Map,
+  Bus,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import LanguageSwitcher from './language-switcher';
@@ -19,19 +20,28 @@ export default function AppHeader() {
     <header className="flex h-20 shrink-0 items-center justify-between border-b bg-white px-4 shadow-sm md:px-6">
       <div className="flex items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
-           <span className="text-2xl font-bold text-slate-800">{t('header.title')}</span>
+          <Bus className="h-7 w-7 text-primary" />
+          <span className="text-2xl font-bold text-slate-800">
+            {t('header.title')}
+          </span>
         </Link>
         <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
           <Crown className="h-10 w-10 text-amber-400" />
           <div>
             <p className="text-sm font-bold text-slate-600">Trusted by</p>
-            <p className="text-lg font-extrabold text-slate-800">5 Crore+ Indians</p>
+            <p className="text-lg font-extrabold text-slate-800">
+              5 Crore+ Indians
+            </p>
           </div>
         </div>
       </div>
       <div className="flex items-center gap-4">
         <nav className="hidden items-center gap-6 lg:flex">
-          <Button variant="link" className="text-base font-medium text-slate-700" asChild>
+          <Button
+            variant="link"
+            className="text-base font-medium text-slate-700"
+            asChild
+          >
             <Link href="/live-tracking">
               <Map className="mr-2 h-5 w-5" /> Live Tracking
             </Link>
@@ -47,7 +57,10 @@ export default function AppHeader() {
           </Button>
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="outline" className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex">
+          <Button
+            variant="outline"
+            className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex"
+          >
             <div className="flex items-center">
               <User className="mr-2 h-5 w-5" /> Login/SignUp
             </div>
