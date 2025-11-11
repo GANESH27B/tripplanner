@@ -16,6 +16,7 @@ import {
   Phone,
   Star,
   Sparkles,
+  AlertTriangle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -35,6 +36,7 @@ import Directions from '@/components/directions';
 import { useTranslation } from '@/lib/i18n';
 import { useRouter } from 'next/navigation';
 import { busData } from '@/lib/data';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
 
@@ -154,6 +156,11 @@ export default function Home() {
   const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
   const [isRouteLoading, setIsRouteLoading] = useState(false);
   const { toast } = useToast();
+  const [hasApiKey, setHasApiKey] = useState(true);
+
+  useEffect(() => {
+    setHasApiKey(!!process.env.NEXT_PUBLIC_GEMINI_API_KEY_CHECK);
+  }, []);
 
 
   const getLocalSuggestions = (query: string) => {
@@ -165,7 +172,7 @@ export default function Home() {
   const debouncedTo = useDebounce(to, 500);
 
   useEffect(() => {
-    if (debouncedFrom) {
+    if (debouncedFrom && hasApiKey) {
       const localSuggestions = getLocalSuggestions(debouncedFrom);
       setIsFromSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedFrom })
@@ -180,12 +187,12 @@ export default function Home() {
         })
         .finally(() => setIsFromSuggestionLoading(false));
     } else {
-      setFromSuggestions([]);
+      setFromSuggestions(getLocalSuggestions(debouncedFrom));
     }
-  }, [debouncedFrom]);
+  }, [debouncedFrom, hasApiKey]);
 
   useEffect(() => {
-    if (debouncedTo) {
+    if (debouncedTo && hasApiKey) {
       const localSuggestions = getLocalSuggestions(debouncedTo);
 setIsToSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedTo })
@@ -200,9 +207,9 @@ setIsToSuggestionLoading(true);
         })
         .finally(() => setIsToSuggestionLoading(false));
     } else {
-      setToSuggestions([]);
+      setToSuggestions(getLocalSuggestions(debouncedTo));
     }
-  }, [debouncedTo]);
+  }, [debouncedTo, hasApiKey]);
 
 
   const getImage = (id: string) =>
@@ -350,6 +357,15 @@ setIsToSuggestionLoading(true);
                     {t('homepage.find_bus_or_route_title')}
                   </h3>
                 </div>
+                 {!hasApiKey && (
+                    <Alert variant="destructive" className="mb-4">
+                        <AlertTriangle className="h-4 w-4" />
+                        <AlertTitle>{t('itinerary_planner.api_key_missing_title')}</AlertTitle>
+                        <AlertDescription>
+                           {t('itinerary_planner.api_key_missing_description_short')}
+                        </AlertDescription>
+                    </Alert>
+                )}
                 <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                   <div className="relative col-span-1 sm:col-span-4">
                     <Input
@@ -358,14 +374,14 @@ setIsToSuggestionLoading(true);
                       value={from}
                       onChange={(e) => setFrom(e.target.value)}
                     />
-                     { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
+                     { (fromSuggestions.length > 0 || (isFromSuggestionLoading && hasApiKey)) &&
                         <Card className='absolute z-10 mt-1 w-full'>
                           { 
                             fromSuggestions.map((s, i) => (
                               <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
-                          { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
+                          { isFromSuggestionLoading && hasApiKey && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
                         </Card>
                       }
                   </div>
@@ -390,14 +406,14 @@ setIsToSuggestionLoading(true);
                       value={to}
                       onChange={(e) => setTo(e.target.value)}
                     />
-                     { (toSuggestions.length > 0 || isToSuggestionLoading) &&
+                     { (toSuggestions.length > 0 || (isToSuggestionLoading && hasApiKey)) &&
                         <Card className='absolute z-10 mt-1 w-full'>
                           { 
                             toSuggestions.map((s, i) => (
                               <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
-                           { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
+                           { isToSuggestionLoading && hasApiKey && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
                         </Card>
                       }
                   </div>
