@@ -68,12 +68,6 @@ export default function AppHeader() {
               <Map className="mr-2 h-5 w-5" /> {t('header.live_tracking')}
             </Link>
           </Button>
-          <Button
-            variant="link"
-            className="text-base font-medium text-slate-700"
-          >
-            <TicketPercent className="mr-2 h-5 w-5" /> {t('header.offers')}
-          </Button>
         </nav>
         <div className="flex items-center gap-2">
           <Button
