@@ -49,7 +49,7 @@ const prompt = ai.definePrompt({
 Your task is to create an efficient travel itinerary based on the user's desired destinations and the provided bus schedules.
 
 1.  **Analyze the Request**: Carefully examine the user's destinations and the available bus schedules.
-2.  **Generate Itinerary**: If a valid route can be constructed, create a step-by-step itinerary that minimizes travel time and transfers. Be concise and clear. For each step, provide the action, details, duration, and the `busId` if a bus is taken.
+2.  **Generate Itinerary**: If a valid route can be constructed, create a step-by-step itinerary that minimizes travel time and transfers. Be concise and clear. For each step, provide the action, details, duration, and the \`busId\` if a bus is taken.
 3.  **Handle Impossible Routes**: If it's not possible to create an itinerary with the given bus schedules (e.g., the destination is outside the service area), you MUST NOT invent a route. Instead, you MUST:
     a. Politely inform the user that a route cannot be created with the available data.
     b. Briefly explain why (e.g., "The destination is outside our current service area.").
