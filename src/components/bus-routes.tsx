@@ -1,6 +1,7 @@
+
 "use client"
 
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, forwardRef, useImperativeHandle } from 'react'
 import {
   ChevronDown,
   ChevronRight,
@@ -26,11 +27,10 @@ interface BusRoutesProps {
   selectedRouteId?: string
 }
 
-export default function BusRoutes({
-  onRouteSelect,
-  onBusSelect,
-  selectedRouteId,
-}: BusRoutesProps) {
+const BusRoutes = forwardRef((
+  { onRouteSelect, onBusSelect, selectedRouteId }: BusRoutesProps,
+  ref
+) => {
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null)
   const [, setUserLocation] = useState<{
     lat: number
@@ -42,16 +42,6 @@ export default function BusRoutes({
   const [isLocating, setIsLocating] = useState(false)
   const { t } = useTranslation()
   const [searchTerm, setSearchTerm] = useState('')
-
-  useEffect(() => {
-    if (selectedRouteId) {
-      setExpandedRoute(selectedRouteId)
-    }
-  }, [selectedRouteId])
-
-  const toggleRoute = (routeId: string) => {
-    setExpandedRoute(expandedRoute === routeId ? null : routeId)
-  }
 
   const handleFindNearby = () => {
     setIsLocating(true)
@@ -93,6 +83,20 @@ export default function BusRoutes({
       alert('Geolocation is not supported by this browser.')
       setIsLocating(false)
     }
+  }
+
+  useImperativeHandle(ref, () => ({
+    findNearby: handleFindNearby
+  }));
+
+  useEffect(() => {
+    if (selectedRouteId) {
+      setExpandedRoute(selectedRouteId)
+    }
+  }, [selectedRouteId])
+
+  const toggleRoute = (routeId: string) => {
+    setExpandedRoute(expandedRoute === routeId ? null : routeId)
   }
 
   const busesByRoute = useMemo(() => {
@@ -274,4 +278,8 @@ export default function BusRoutes({
       </CardContent>
     </Card>
   )
-}
+})
+BusRoutes.displayName = 'BusRoutes';
+export default BusRoutes;
+
+    

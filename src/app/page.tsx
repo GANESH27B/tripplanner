@@ -2,6 +2,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ArrowRightLeft,
   ChevronRight,
@@ -25,7 +26,7 @@ import {
   AdvancedMarker,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { generateLocationSuggestions } from '@/ai/flows/location-suggestion-flow';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useToast } from '@/hooks/use-toast';
@@ -149,6 +150,7 @@ export default function Home() {
   const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
   const [isRouteLoading, setIsRouteLoading] = useState(false);
   const { toast } = useToast();
+  const searchSectionRef = useRef<HTMLDivElement>(null);
 
 
   const getLocalSuggestions = (query: string) => {
@@ -286,6 +288,35 @@ export default function Home() {
     setter(suggestion);
     suggestionSetter([]);
   }
+  
+  const handleFeatureClick = (feature: string) => {
+    switch (feature) {
+      case 'nearby':
+        router.push('/live-tracking?action=findNearby');
+        break;
+      case 'between-locations':
+        searchSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+        break;
+      case 'reservation':
+        router.push('/track-by-reservation');
+        break;
+      case 'vehicle':
+        searchSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // Optionally pre-fill the 'from' input with a hint
+        const fromInput = document.querySelector('input[placeholder="From / Bus #"]') as HTMLInputElement;
+        if(fromInput) {
+            fromInput.focus();
+        }
+        break;
+      case 'emergency':
+        router.push('/emergency');
+        break;
+      case 'favourites':
+        router.push('/favourites');
+        break;
+    }
+  };
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
@@ -302,15 +333,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-slate-100 py-12">
+        <section className="bg-slate-100 py-12" ref={searchSectionRef}>
           <div className="container mx-auto px-4">
              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
-                <FeatureCard icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
-                <FeatureCard icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
-                <FeatureCard icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
-                <FeatureCard icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
-                <FeatureCard icon={<Phone className="w-10 h-10" />} title="Emergency" />
-                <FeatureCard icon={<Star className="w-10 h-10" />} title="My Favourites" />
+                <div onClick={() => handleFeatureClick('nearby')}>
+                    <FeatureCard icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
+                </div>
+                 <div onClick={() => handleFeatureClick('between-locations')}>
+                    <FeatureCard icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
+                </div>
+                <div onClick={() => handleFeatureClick('reservation')}>
+                    <FeatureCard icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
+                </div>
+                <div onClick={() => handleFeatureClick('vehicle')}>
+                    <FeatureCard icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
+                </div>
+                <div onClick={() => handleFeatureClick('emergency')}>
+                    <FeatureCard icon={<Phone className="w-10 h-10" />} title="Emergency" />
+                </div>
+                <div onClick={() => handleFeatureClick('favourites')}>
+                    <FeatureCard icon={<Star className="w-10 h-10" />} title="My Favourites" />
+                </div>
               </div>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
@@ -453,7 +496,5 @@ export default function Home() {
     </div>
   );
 }
-
-    
 
     

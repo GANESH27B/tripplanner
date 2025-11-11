@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Bus, Route } from '@/lib/types';
 import {
   ResizableHandle,
@@ -22,10 +22,17 @@ export default function LiveTrackingPage() {
   const [selectedBus, setSelectedBus] = useState<Bus | null>(null);
   const { t } = useTranslation();
   const searchParams = useSearchParams();
+  const busRoutesRef = useRef<{ findNearby: () => void }>(null);
+
 
   useEffect(() => {
     const routeId = searchParams.get('routeId');
     const busId = searchParams.get('busId');
+    const action = searchParams.get('action');
+
+    if (action === 'findNearby' && busRoutesRef.current) {
+        busRoutesRef.current.findNearby();
+    }
 
     if (routeId) {
       const route = busData.routes.find(r => r.id === routeId);
@@ -81,6 +88,7 @@ export default function LiveTrackingPage() {
               </TabsList>
               <TabsContent value="bus-routes" className="flex-1 overflow-auto">
                 <BusRoutes
+                  ref={busRoutesRef}
                   onRouteSelect={handleRouteSelect}
                   onBusSelect={handleBusSelect}
                   selectedRouteId={selectedRoute?.id}
@@ -103,3 +111,5 @@ export default function LiveTrackingPage() {
     </div>
   );
 }
+
+    
