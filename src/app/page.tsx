@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import {
   ArrowRightLeft,
-  CalendarDays,
   ChevronRight,
   MapPin,
   LocateFixed,
@@ -166,7 +165,6 @@ export default function Home() {
   useEffect(() => {
     if (debouncedFrom) {
       const localSuggestions = getLocalSuggestions(debouncedFrom);
-      setFromSuggestions(localSuggestions);
       setIsFromSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedFrom })
         .then(res => {
@@ -176,6 +174,7 @@ export default function Home() {
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
+          setFromSuggestions(localSuggestions);
           // Don't show toast for overload errors, just fail silently
         })
         .finally(() => setIsFromSuggestionLoading(false));
@@ -187,7 +186,6 @@ export default function Home() {
   useEffect(() => {
     if (debouncedTo) {
       const localSuggestions = getLocalSuggestions(debouncedTo);
-      setToSuggestions(localSuggestions);
       setIsToSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedTo })
         .then(res => {
@@ -197,6 +195,7 @@ export default function Home() {
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
+          setToSuggestions(localSuggestions);
            // Don't show toast for overload errors, just fail silently
         })
         .finally(() => setIsToSuggestionLoading(false));
@@ -406,7 +405,7 @@ export default function Home() {
                 <Card className="overflow-hidden">
                   <div className="relative h-[400px] w-full">
                       <GoogleMap
-                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
+                        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID!}
                         defaultCenter={INDIA_CENTER}
                         defaultZoom={4.5}
                         gestureHandling={'greedy'}
