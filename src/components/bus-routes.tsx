@@ -20,6 +20,7 @@ import { ScrollArea } from './ui/scroll-area'
 import { useTranslation } from '@/lib/i18n.tsx'
 import { Skeleton } from './ui/skeleton'
 import { Input } from './ui/input'
+import { useToast } from '@/hooks/use-toast'
 
 interface BusRoutesProps {
   onRouteSelect: (route: Route) => void
@@ -42,10 +43,12 @@ const BusRoutes = forwardRef((
   const [isLocating, setIsLocating] = useState(false)
   const { t } = useTranslation()
   const [searchTerm, setSearchTerm] = useState('')
+  const { toast } = useToast()
 
   const handleFindNearby = () => {
     setIsLocating(true)
     setNearbyStops([])
+    setSearchTerm('')
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -68,19 +71,25 @@ const BusRoutes = forwardRef((
           })
 
           allStops.sort((a, b) => a.distance - b.distance)
-          setNearbyStops(allStops.slice(0, 10)) // Show top 10 nearby stops
+          setNearbyStops(allStops.slice(0, 10))
           setIsLocating(false)
         },
         (error) => {
           console.error('Error getting user location:', error)
-          alert(
-            'Could not get your location. Please ensure you have enabled location services.'
-          )
+          toast({
+            variant: 'destructive',
+            title: 'Could not get your location',
+            description: 'Please ensure you have enabled location services for this site.',
+          })
           setIsLocating(false)
         }
       )
     } else {
-      alert('Geolocation is not supported by this browser.')
+      toast({
+        variant: 'destructive',
+        title: 'Geolocation not supported',
+        description: 'Your browser does not support geolocation.',
+      })
       setIsLocating(false)
     }
   }
@@ -115,7 +124,6 @@ const BusRoutes = forwardRef((
 
     const lowerCaseTerm = term.toLowerCase()
     
-    // Check if the search term matches a bus ID
     const foundBus = busData.buses.find(bus => bus.id.toLowerCase() === lowerCaseTerm);
 
     if (foundBus) {
@@ -134,7 +142,6 @@ const BusRoutes = forwardRef((
     }
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
 
-    // Don't filter routes if a bus was found directly
     const foundBus = busData.buses.find(bus => bus.id.toLowerCase() === lowerCaseSearchTerm);
     if (foundBus) {
         return busData.routes;
@@ -281,5 +288,3 @@ const BusRoutes = forwardRef((
 })
 BusRoutes.displayName = 'BusRoutes';
 export default BusRoutes;
-
-    
