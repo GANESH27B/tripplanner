@@ -297,9 +297,6 @@ export default function Home() {
       case 'nearby':
         router.push('/live-tracking?action=findNearby');
         break;
-      case 'between-locations':
-        searchSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-        break;
       case 'reservation':
         router.push('/track-by-reservation');
         break;
@@ -340,7 +337,6 @@ export default function Home() {
           <div className="container mx-auto px-4">
              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
                 <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
-                <FeatureCard onClick={() => handleFeatureClick('between-locations')} icon={<Bus className="w-10 h-10" />} title="Search For Buses Between Two Locations" />
                 <FeatureCard onClick={() => handleFeatureClick('reservation')} icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
                 <FeatureCard onClick={() => handleFeatureClick('vehicle')} icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
                 <FeatureCard onClick={() => handleFeatureClick('emergency')} icon={<Phone className="w-10 h-10" />} title="Emergency" />
