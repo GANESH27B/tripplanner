@@ -1,28 +1,29 @@
-'use client';
+"use client"
 
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react'
 import {
   ChevronDown,
   ChevronRight,
   LocateFixed,
   Clock,
   X,
-} from 'lucide-react';
-import { busData } from '@/lib/data';
-import type { Bus, Route } from '@/lib/types';
-import { getDistance } from '@/lib/utils';
-import { Badge } from './ui/badge';
-import { Button } from './ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { ScrollArea } from './ui/scroll-area';
-import { useTranslation } from '@/lib/i18n.tsx';
-import { Skeleton } from './ui/skeleton';
-import { Input } from './ui/input';
+  Search,
+} from 'lucide-react'
+import { busData } from '@/lib/data'
+import type { Bus, Route } from '@/lib/types'
+import { getDistance } from '@/lib/utils'
+import { Badge } from './ui/badge'
+import { Button } from './ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import { ScrollArea } from './ui/scroll-area'
+import { useTranslation } from '@/lib/i18n.tsx'
+import { Skeleton } from './ui/skeleton'
+import { Input } from './ui/input'
 
 interface BusRoutesProps {
-  onRouteSelect: (route: Route) => void;
-  onBusSelect: (bus: Bus) => void;
-  selectedRouteId?: string;
+  onRouteSelect: (route: Route) => void
+  onBusSelect: (bus: Bus) => void
+  selectedRouteId?: string
 }
 
 export default function BusRoutes({
@@ -30,113 +31,142 @@ export default function BusRoutes({
   onBusSelect,
   selectedRouteId,
 }: BusRoutesProps) {
-  const [expandedRoute, setExpandedRoute] = useState<string | null>(null);
+  const [expandedRoute, setExpandedRoute] = useState<string | null>(null)
   const [, setUserLocation] = useState<{
-    lat: number;
-    lng: number;
-  } | null>(null);
+    lat: number
+    lng: number
+  } | null>(null)
   const [nearbyStops, setNearbyStops] = useState<
     { stop: any; route: any; distance: number }[]
-  >([]);
-  const [isLocating, setIsLocating] = useState(false);
-  const { t } = useTranslation();
-  const [searchTerm, setSearchTerm] = useState('');
+  >([])
+  const [isLocating, setIsLocating] = useState(false)
+  const { t } = useTranslation()
+  const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
     if (selectedRouteId) {
-      setExpandedRoute(selectedRouteId);
+      setExpandedRoute(selectedRouteId)
     }
-  }, [selectedRouteId]);
+  }, [selectedRouteId])
 
   const toggleRoute = (routeId: string) => {
-    setExpandedRoute(expandedRoute === routeId ? null : routeId);
-  };
+    setExpandedRoute(expandedRoute === routeId ? null : routeId)
+  }
 
   const handleFindNearby = () => {
-    setIsLocating(true);
-    setNearbyStops([]);
+    setIsLocating(true)
+    setNearbyStops([])
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const loc = {
             lat: position.coords.latitude,
             lng: position.coords.longitude,
-          };
-          setUserLocation(loc);
+          }
+          setUserLocation(loc)
 
           const allStops: {
-            stop: any;
-            route: any;
-            distance: number;
-          }[] = [];
+            stop: any
+            route: any
+            distance: number
+          }[] = []
           busData.routes.forEach((route) => {
             route.stops.forEach((stop) => {
-              const distance = getDistance(loc, stop.position);
-              allStops.push({ stop, route, distance });
-            });
-          });
+              const distance = getDistance(loc, stop.position)
+              allStops.push({ stop, route, distance })
+            })
+          })
 
-          allStops.sort((a, b) => a.distance - b.distance);
-          setNearbyStops(allStops.slice(0, 10)); // Show top 10 nearby stops
-          setIsLocating(false);
+          allStops.sort((a, b) => a.distance - b.distance)
+          setNearbyStops(allStops.slice(0, 10)) // Show top 10 nearby stops
+          setIsLocating(false)
         },
         (error) => {
-          console.error('Error getting user location:', error);
+          console.error('Error getting user location:', error)
           alert(
             'Could not get your location. Please ensure you have enabled location services.'
-          );
-          setIsLocating(false);
+          )
+          setIsLocating(false)
         }
-      );
+      )
     } else {
-      alert('Geolocation is not supported by this browser.');
-      setIsLocating(false);
+      alert('Geolocation is not supported by this browser.')
+      setIsLocating(false)
     }
-  };
+  }
 
   const busesByRoute = useMemo(() => {
     return busData.buses.reduce((acc, bus) => {
       if (!acc[bus.routeId]) {
-        acc[bus.routeId] = [];
+        acc[bus.routeId] = []
       }
-      acc[bus.routeId].push(bus);
-      return acc;
-    }, {} as Record<string, Bus[]>);
-  }, []);
+      acc[bus.routeId].push(bus)
+      return acc
+    }, {} as Record<string, Bus[]>)
+  }, [])
+
+  const handleSearch = (term: string) => {
+    setSearchTerm(term)
+    if (!term) return
+
+    const lowerCaseTerm = term.toLowerCase()
+    
+    // Check if the search term matches a bus ID
+    const foundBus = busData.buses.find(bus => bus.id.toLowerCase() === lowerCaseTerm);
+
+    if (foundBus) {
+        const foundRoute = busData.routes.find(route => route.id === foundBus.routeId);
+        if (foundRoute) {
+            onRouteSelect(foundRoute);
+            onBusSelect(foundBus);
+            setExpandedRoute(foundRoute.id);
+        }
+    }
+  };
 
   const filteredRoutes = useMemo(() => {
     if (!searchTerm) {
-      return busData.routes;
+      return busData.routes
     }
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
+
+    // Don't filter routes if a bus was found directly
+    const foundBus = busData.buses.find(bus => bus.id.toLowerCase() === lowerCaseSearchTerm);
+    if (foundBus) {
+        return busData.routes;
+    }
+
     return busData.routes.filter(
       (route) =>
-        route.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        route.name.toLowerCase().includes(lowerCaseSearchTerm) ||
         route.stops.some((stop) =>
-          stop.name.toLowerCase().includes(searchTerm.toLowerCase())
+          stop.name.toLowerCase().includes(lowerCaseSearchTerm)
         )
-    );
-  }, [searchTerm]);
+    )
+  }, [searchTerm])
 
   return (
     <Card className="flex h-full flex-col border-0 shadow-none">
       <CardHeader className="p-4">
         <CardTitle>{t('bus_routes.title')}</CardTitle>
-        <div className="relative">
+        <div className="relative flex items-center">
           <Input
-            placeholder={t('bus_routes.search_placeholder')}
+            placeholder={t('bus_routes.search_bus_placeholder')}
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => handleSearch(e.target.value)}
             className="pr-8"
           />
-          {searchTerm && (
+          {searchTerm ? (
             <Button
               variant="ghost"
               size="icon"
               className="absolute right-0 top-0 h-full w-10"
-              onClick={() => setSearchTerm('')}
+              onClick={() => handleSearch('')}
             >
               <X className="h-4 w-4" />
             </Button>
+          ) : (
+             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           )}
         </div>
         <Button
@@ -192,8 +222,8 @@ export default function BusRoutes({
                 <div
                   className="flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors hover:bg-muted"
                   onClick={() => {
-                    onRouteSelect(route);
-                    toggleRoute(route.id);
+                    onRouteSelect(route)
+                    toggleRoute(route.id)
                   }}
                 >
                   <div className="flex items-center">
@@ -243,5 +273,5 @@ export default function BusRoutes({
         </ScrollArea>
       </CardContent>
     </Card>
-  );
+  )
 }
