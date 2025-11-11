@@ -34,6 +34,14 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
     NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID,
   },
+  devIndicators: {
+    buildActivity: false,
+  },
+  // The following is required for the app to run in a web-based IDE
+  // The `allowedOrigins` is required for Turbopack to work properly
+  experimental: {
+    allowedOrigins: ['*'],
+  },
 };
 
 export default nextConfig;
