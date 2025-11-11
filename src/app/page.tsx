@@ -286,6 +286,22 @@ export default function Home() {
     setter(suggestion);
     suggestionSetter([]);
   }
+  
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+
+  if (!apiKey) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-slate-50">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold">Google Maps API Key is missing.</h1>
+          <p className="text-muted-foreground">
+            Please add your API key to the .env file.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
@@ -448,7 +464,7 @@ export default function Home() {
                 <Card className="overflow-hidden">
                   <div className="relative h-[400px] w-full">
                     <APIProvider
-                      apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
+                      apiKey={apiKey}
                     >
                       <GoogleMap
                         mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
@@ -520,3 +536,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
