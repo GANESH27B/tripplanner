@@ -45,9 +45,16 @@ export default function ItineraryPlanner() {
         busSchedules,
       });
 
+      let formattedItinerary = `### ${result.summary}\n\n`;
+      result.itinerary.forEach(step => {
+        formattedItinerary += `**Step ${step.step}: ${step.action}**\n`;
+        formattedItinerary += `${step.details}\n`;
+        formattedItinerary += `*Duration: ${step.duration}*\n\n`;
+      });
+
       const assistantMessage: Message = {
         role: 'assistant',
-        content: result.itinerary,
+        content: formattedItinerary,
       };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
@@ -72,7 +79,7 @@ export default function ItineraryPlanner() {
         <CardDescription>{t('itinerary_planner.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
-        <ScrollArea className="flex-1 pr-4" type="auto">
+        <ScrollArea className="flex-1 pr-4">
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
