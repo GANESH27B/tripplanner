@@ -74,6 +74,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'Your browser does not support geolocation.',
     'homepage.suggestions.loading': 'Loading more...',
     'homepage.feature.ai_planner': 'AI Trip Planner',
+    'track_by_vehicle.title': 'Track Bus by Vehicle Number',
+    'track_by_vehicle.placeholder': 'Enter Vehicle Number (e.g., bus-101)',
+    'track_by_vehicle.button': 'Track',
+    'track_by_vehicle.description': 'Enter the bus vehicle number to see its live location.',
+    'track_by_vehicle.error.required': 'Vehicle number required',
+    'track_by_vehicle.error.required_desc': 'Please enter a vehicle number to track your bus.',
+    'track_by_vehicle.error.not_found': 'Bus not found',
+    'track_by_vehicle.error.not_found_desc': 'No bus found for the provided vehicle number. Please check and try again.',
   },
   hi: {
     'app.title': 'गोस्मार्ट ट्रांजिट',
@@ -145,6 +153,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'आपका ब्राउज़र जियोलोकेशन का समर्थन नहीं करता है।',
     'homepage.suggestions.loading': 'और लोड हो रहा है...',
     'homepage.feature.ai_planner': 'एआई यात्रा योजनाकार',
+    'track_by_vehicle.title': 'वाहन संख्या द्वारा बस ट्रैक करें',
+    'track_by_vehicle.placeholder': 'वाहन संख्या दर्ज करें (उदा., bus-101)',
+    'track_by_vehicle.button': 'ट्रैक',
+    'track_by_vehicle.description': 'बस का लाइव स्थान देखने के लिए वाहन संख्या दर्ज करें।',
+    'track_by_vehicle.error.required': 'वाहन संख्या आवश्यक है',
+    'track_by_vehicle.error.required_desc': 'कृपया अपनी बस को ट्रैक करने के लिए एक वाहन संख्या दर्ज करें।',
+    'track_by_vehicle.error.not_found': 'बस नहीं मिली',
+    'track_by_vehicle.error.not_found_desc': 'दिए गए वाहन संख्या के लिए कोई बस नहीं मिली। कृपया जांचें और पुनः प्रयास करें।',
   },
   ta: {
     'app.title': 'கோஸ்மார்ட் டிரான்சிட்',
@@ -216,6 +232,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'உங்கள் உலாவி புவிஇருப்பிடத்தை ஆதரிக்கவில்லை.',
     'homepage.suggestions.loading': 'மேலும் ஏற்றுகிறது...',
     'homepage.feature.ai_planner': 'AI பயண திட்டமிடுபவர்',
+    'track_by_vehicle.title': 'வாகன எண் மூலம் பஸ்ஸைக் கண்காணிக்கவும்',
+    'track_by_vehicle.placeholder': 'வாகன எண்ணை உள்ளிடவும் (எ.கா., bus-101)',
+    'track_by_vehicle.button': 'கண்காணி',
+    'track_by_vehicle.description': 'பஸ்ஸின் நேரடி இருப்பிடத்தைக் காண வாகன எண்ணை உள்ளிடவும்.',
+    'track_by_vehicle.error.required': 'வாகன எண் தேவை',
+    'track_by_vehicle.error.required_desc': 'உங்கள் బస్సును ట్రాక్ చేయడానికి దయచేసి వాహన నంబర్‌ను నమోదు చేయండి.',
+    'track_by_vehicle.error.not_found': 'பஸ் கிடைக்கவில்லை',
+    'track_by_vehicle.error.not_found_desc': 'வழங்கப்பட்ட வாகன எண்ணுக்கு பஸ் எதுவும் கிடைக்கவில்லை. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   },
   te: {
     'app.title': 'గోస్మార్ట్ ట్రాన్సిట్',
@@ -287,6 +311,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'మీ బ్రౌజర్ జియోలొకేషన్‌కు మద్దతు ఇవ్వదు.',
     'homepage.suggestions.loading': 'మరింత లోడ్ అవుతోంది...',
     'homepage.feature.ai_planner': 'AI ట్రిప్ ప్లానర్',
+    'track_by_vehicle.title': 'వాహనం నంబర్ ద్వారా బస్సును ట్రాక్ చేయండి',
+    'track_by_vehicle.placeholder': 'వాహనం నంబర్ ఎంటర్ చేయండి (ఉదా., బస్-101)',
+    'track_by_vehicle.button': 'ట్రాక్',
+    'track_by_vehicle.description': 'బస్సు యొక్క ప్రత్యక్ష స్థానాన్ని చూడటానికి వాహనం నంబర్‌ను నమోదు చేయండి.',
+    'track_by_vehicle.error.required': 'వాహనం నంబర్ అవసరం',
+    'track_by_vehicle.error.required_desc': 'దయచేసి మీ బస్సును ట్రాక్ చేయడానికి వాహనం నంబర్‌ను నమోదు చేయండి.',
+    'track_by_vehicle.error.not_found': 'బస్సు కనుగొనబడలేదు',
+    'track_by_vehicle.error.not_found_desc': 'అందించిన వాహనం నంబర్ కోసం బస్సు కనుగొనబడలేదు. దయచేసి తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.',
   },
   bn: {
     'app.title': 'গোস্মার্ট ট্রানজিট',
@@ -358,6 +390,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'আপনার ব্রাউজার জিওলোকেশন সমর্থন করে না।',
     'homepage.suggestions.loading': 'আরও লোড হচ্ছে...',
     'homepage.feature.ai_planner': 'এআই ট্রিপ প্ল্যানার',
+    'track_by_vehicle.title': 'গাড়ির নম্বর দ্বারা বাস ট্র্যাক করুন',
+    'track_by_vehicle.placeholder': 'গাড়ির নম্বর লিখুন (যেমন, বাস-101)',
+    'track_by_vehicle.button': 'ট্র্যাক',
+    'track_by_vehicle.description': 'বাসের লাইভ অবস্থান দেখতে গাড়ির নম্বরটি লিখুন।',
+    'track_by_vehicle.error.required': 'গাড়ির নম্বর আবশ্যক',
+    'track_by_vehicle.error.required_desc': 'আপনার বাস ট্র্যাক করতে অনুগ্রহ করে একটি গাড়ির নম্বর লিখুন।',
+    'track_by_vehicle.error.not_found': 'বাস খুঁজে পাওয়া যায়নি',
+    'track_by_vehicle.error.not_found_desc': 'প্রদত্ত গাড়ির নম্বরের জন্য কোনও বাস খুঁজে পাওয়া যায়নি। অনুগ্রহ করে পরীক্ষা করে আবার চেষ্টা করুন।',
   },
   mr: {
     'app.title': 'गोस्मार्ट ट्रान्झिट',
@@ -429,6 +469,14 @@ const translations = {
     'bus_routes.toast.geolocation_error_desc': 'तुमचा ब्राउझर जिओलोकेशनला समर्थन देत नाही.',
     'homepage.suggestions.loading': 'अधिक लोड होत आहे...',
     'homepage.feature.ai_planner': 'एआय ट्रिप प्लॅनर',
+    'track_by_vehicle.title': 'वाहन क्रमांकाद्वारे बस ट्रॅक करा',
+    'track_by_vehicle.placeholder': 'वाहन क्रमांक प्रविष्ट करा (उदा. bus-101)',
+    'track_by_vehicle.button': 'ट्रॅक',
+    'track_by_vehicle.description': 'बसचे थेट ठिकाण पाहण्यासाठी वाहन क्रमांक प्रविष्ट करा.',
+    'track_by_vehicle.error.required': 'वाहन क्रमांक आवश्यक',
+    'track_by_vehicle.error.required_desc': 'तुमची बस ट्रॅक करण्यासाठी कृपया वाहन क्रमांक प्रविष्ट करा.',
+    'track_by_vehicle.error.not_found': 'बस सापडली नाही',
+    'track_by_vehicle.error.not_found_desc': 'दिलेल्या वाहन क्रमांकासाठी कोणतीही बस सापडली नाही. कृपया तपासा आणि पुन्हा प्रयत्न करा.',
   },
 };
 
@@ -474,6 +522,3 @@ export function useTranslation() {
   }
   return context;
 }
-
-    
-    

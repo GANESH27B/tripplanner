@@ -154,7 +154,6 @@ export default function Home() {
   const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
   const [isRouteLoading, setIsRouteLoading] = useState(false);
   const { toast } = useToast();
-  const searchSectionRef = useRef<HTMLDivElement>(null);
 
 
   const getLocalSuggestions = (query: string) => {
@@ -302,12 +301,7 @@ setIsToSuggestionLoading(true);
         router.push('/track-by-reservation');
         break;
       case 'vehicle':
-        searchSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-        // Optionally pre-fill the 'from' input with a hint
-        const fromInput = document.querySelector('input[placeholder="From / Bus #"]') as HTMLInputElement;
-        if(fromInput) {
-            fromInput.focus();
-        }
+        router.push('/track-by-vehicle');
         break;
       case 'emergency':
         router.push('/emergency');
@@ -337,7 +331,7 @@ setIsToSuggestionLoading(true);
           </div>
         </section>
 
-        <section className="bg-slate-100 py-12" ref={searchSectionRef}>
+        <section className="bg-slate-100 py-12">
           <div className="container mx-auto px-4">
              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
                 <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title={t('homepage.feature.nearby')} />
@@ -488,6 +482,3 @@ setIsToSuggestionLoading(true);
     </div>
   );
 }
-
-    
-    
