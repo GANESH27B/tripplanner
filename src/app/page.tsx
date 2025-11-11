@@ -2,12 +2,8 @@
 
 import Image from 'next/image';
 import {
-  Bus,
   ArrowRightLeft,
   CalendarDays,
-  Plane,
-  Train,
-  Hotel,
   ChevronRight,
   MapPin,
   LocateFixed,
@@ -17,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import AppHeader from '@/components/app-header';
 import {
@@ -296,110 +291,9 @@ export default function Home() {
           style={{ backgroundImage: `url(${getImage('hero-background')})` }}
         >
           <div className="absolute inset-0 bg-blue-800/30"></div>
-          <div className="container relative z-10 mx-auto px-4">
-            <Card className="mx-auto max-w-4xl p-4 sm:p-6">
-              <Tabs defaultValue="buses">
-                <TabsList className="mb-4 grid w-full grid-cols-4 bg-slate-100">
-                  <TabsTrigger value="buses" className="text-base">
-                    <Bus className="mr-2 h-5 w-5" /> Buses
-                  </TabsTrigger>
-                  <TabsTrigger value="flights" className="text-base">
-                    <Plane className="mr-2 h-5 w-5" /> Flights
-                  </TabsTrigger>
-                  <TabsTrigger value="trains" className="text-base">
-                    <Train className="mr-2 h-5 w-5" /> Trains
-                  </TabsTrigger>
-                  <TabsTrigger value="hotels" className="text-base">
-                    <Hotel className="mr-2 h-5 w-5" /> Hotels
-                  </TabsTrigger>
-                </TabsList>
-                <TabsContent value="buses">
-                  <h2 className="mb-4 text-center text-lg font-semibold text-foreground">
-                    India's Fastest Bus Ticket Booking Platform
-                  </h2>
-                  <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
-                    <div className="relative col-span-1 sm:col-span-5">
-                      <Bus className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        placeholder="Leaving From"
-                        className="h-14 w-full rounded-lg bg-slate-100 pl-12 text-base"
-                        value={from}
-                        onChange={(e) => setFrom(e.target.value)}
-                      />
-                       { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
-                          <Card className='absolute z-10 mt-1 w-full'>
-                            { 
-                              fromSuggestions.map(s => (
-                                <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
-                              ))
-                            }
-                            { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
-                          </Card>
-                        }
-                    </div>
-
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="mx-auto h-10 w-10 shrink-0 rounded-full border-2"
-                      onClick={() => {
-                        const temp = from;
-                        setFrom(to);
-                        setTo(temp);
-                      }}
-                    >
-                      <ArrowRightLeft className="h-5 w-5 text-muted-foreground" />
-                    </Button>
-
-                    <div className="relative col-span-1 sm:col-span-5">
-                      <Bus className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        placeholder="Going To"
-                        className="h-14 w-full rounded-lg bg-slate-100 pl-12 text-base"
-                        value={to}
-                        onChange={(e) => setTo(e.target.value)}
-                      />
-                       { (toSuggestions.length > 0 || isToSuggestionLoading) &&
-                          <Card className='absolute z-10 mt-1 w-full'>
-                            { 
-                              toSuggestions.map(s => (
-                                <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
-                              ))
-                            }
-                             { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
-                          </Card>
-                        }
-                    </div>
-                  </div>
-                  <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-4">
-                    <div className="relative">
-                      <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        type="text"
-                        defaultValue="08/11/2025"
-                        className="h-12 w-full rounded-lg bg-slate-100 pl-12 text-base"
-                      />
-                    </div>
-                    <Button
-                      variant="outline"
-                      className="h-12 text-base font-normal"
-                    >
-                      Today
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="h-12 text-base font-normal"
-                    >
-                      Tomorrow
-                    </Button>
-                    <Button className="h-12 bg-primary px-8 text-lg hover:bg-primary/90" onClick={handleRouteSearch} disabled={isRouteLoading}>
-                      {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Search <ChevronRight className="ml-1 h-6 w-6" />
-                    </Button>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </Card>
+          <div className="container relative z-10 mx-auto px-4 text-center">
+            <h1 className="text-4xl font-bold text-white drop-shadow-md">India's Fastest Bus Ticket Booking</h1>
+            <p className="mt-2 text-lg text-white/90 drop-shadow-sm">Trusted by over 5 Crore Indians</p>
           </div>
         </section>
 
@@ -444,6 +338,70 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
+              <Card className="mb-6 p-4">
+                <h3 className="mb-4 text-center text-lg font-semibold text-foreground">
+                  Find a Route
+                </h3>
+                <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
+                  <div className="relative col-span-1 sm:col-span-4">
+                    <Input
+                      placeholder="Leaving From"
+                      className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                      value={from}
+                      onChange={(e) => setFrom(e.target.value)}
+                    />
+                     { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
+                        <Card className='absolute z-10 mt-1 w-full'>
+                          { 
+                            fromSuggestions.map(s => (
+                              <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                            ))
+                          }
+                          { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                        </Card>
+                      }
+                  </div>
+
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="mx-auto h-10 w-10 shrink-0 rounded-full border-2"
+                    onClick={() => {
+                      const temp = from;
+                      setFrom(to);
+                      setTo(temp);
+                    }}
+                  >
+                    <ArrowRightLeft className="h-5 w-5 text-muted-foreground" />
+                  </Button>
+
+                  <div className="relative col-span-1 sm:col-span-4">
+                    <Input
+                      placeholder="Going To"
+                      className="h-12 w-full rounded-lg bg-white pl-4 text-base"
+                      value={to}
+                      onChange={(e) => setTo(e.target.value)}
+                    />
+                     { (toSuggestions.length > 0 || isToSuggestionLoading) &&
+                        <Card className='absolute z-10 mt-1 w-full'>
+                          { 
+                            toSuggestions.map(s => (
+                              <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                            ))
+                          }
+                           { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                        </Card>
+                      }
+                  </div>
+                  <div className="col-span-1 sm:col-span-3">
+                     <Button className="h-12 w-full bg-primary px-8 text-lg hover:bg-primary/90" onClick={handleRouteSearch} disabled={isRouteLoading}>
+                      {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      Search <ChevronRight className="ml-1 h-6 w-6" />
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
               <div className="md:col-span-1">
                 <Card className="overflow-hidden">
                   <div className="relative h-[400px] w-full">
@@ -515,3 +473,4 @@ export default function Home() {
       </footer>
     </div>
   );
+}
