@@ -187,7 +187,7 @@ export default function Home() {
   useEffect(() => {
     if (debouncedTo) {
       const localSuggestions = getLocalSuggestions(debouncedTo);
-      setIsToSuggestionLoading(true);
+setIsToSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedTo })
         .then(res => {
            const combined = [...localSuggestions, ...res.suggestions];
@@ -335,12 +335,12 @@ export default function Home() {
 
         <section className="bg-slate-100 py-12" ref={searchSectionRef}>
           <div className="container mx-auto px-4">
-             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
-                <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title="Search for Bus Stop Near Me" />
-                <FeatureCard onClick={() => handleFeatureClick('reservation')} icon={<Ticket className="w-10 h-10" />} title="Track Bus By Reservation Service Number" />
-                <FeatureCard onClick={() => handleFeatureClick('vehicle')} icon={<Bus className="w-10 h-10" />} title="Track Bus By Vehicle Number" />
-                <FeatureCard onClick={() => handleFeatureClick('emergency')} icon={<Phone className="w-10 h-10" />} title="Emergency" />
-                <FeatureCard onClick={() => handleFeatureClick('favourites')} icon={<Star className="w-10 h-10" />} title="My Favourites" />
+             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
+                <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title={t('homepage.feature.nearby')} />
+                <FeatureCard onClick={() => handleFeatureClick('reservation')} icon={<Ticket className="w-10 h-10" />} title={t('homepage.feature.reservation')} />
+                <FeatureCard onClick={() => handleFeatureClick('vehicle')} icon={<Bus className="w-10 h-10" />} title={t('homepage.feature.vehicle')} />
+                <FeatureCard onClick={() => handleFeatureClick('emergency')} icon={<Phone className="w-10 h-10" />} title={t('homepage.feature.emergency')} />
+                <FeatureCard onClick={() => handleFeatureClick('favourites')} icon={<Star className="w-10 h-10" />} title={t('homepage.feature.favourites')} />
               </div>
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
@@ -366,7 +366,7 @@ export default function Home() {
                               <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
-                          { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                          { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
                         </Card>
                       }
                   </div>
@@ -398,7 +398,7 @@ export default function Home() {
                               <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
-                           { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
+                           { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>{t('homepage.suggestions.loading')}</p> }
                         </Card>
                       }
                   </div>
@@ -483,3 +483,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

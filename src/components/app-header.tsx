@@ -1,11 +1,8 @@
+
 'use client';
 
 import Link from 'next/link';
 import {
-  TicketPercent,
-  Ticket,
-  User,
-  Crown,
   Map,
   Bus,
   ChevronLeft,
@@ -15,6 +12,7 @@ import LanguageSwitcher from './language-switcher';
 import { useTranslation } from '@/lib/i18n';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { User } from 'lucide-react';
 
 export default function AppHeader() {
   const { t } = useTranslation();
@@ -73,3 +71,5 @@ export default function AppHeader() {
     </header>
   );
 }
+
+    

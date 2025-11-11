@@ -80,8 +80,8 @@ const BusRoutes = forwardRef((
           console.error('Error getting user location:', error)
           toast({
             variant: 'destructive',
-            title: 'Could not get your location',
-            description: 'Please ensure you have enabled location services for this site.',
+            title: t('bus_routes.toast.location_error'),
+            description: t('bus_routes.toast.location_error_desc'),
           })
           setIsLocating(false)
           setShowNearby(false);
@@ -90,8 +90,8 @@ const BusRoutes = forwardRef((
     } else {
       toast({
         variant: 'destructive',
-        title: 'Geolocation not supported',
-        description: 'Your browser does not support geolocation.',
+        title: t('bus_routes.toast.geolocation_error'),
+        description: t('bus_routes.toast.geolocation_error_desc'),
       })
       setIsLocating(false)
       setShowNearby(false);
@@ -276,7 +276,7 @@ const BusRoutes = forwardRef((
                           <p className="text-sm">Bus {bus.id}</p>
                           <div className="flex items-center text-xs text-muted-foreground">
                             <Clock className="mr-1 h-3 w-3" />
-                            <span>{bus.eta} to next stop</span>
+                            <span>{bus.eta}</span>
                           </div>
                         </div>
                       ))}
@@ -293,3 +293,5 @@ const BusRoutes = forwardRef((
 })
 BusRoutes.displayName = 'BusRoutes';
 export default BusRoutes;
+
+    

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Languages } from 'lucide-react';
@@ -18,7 +19,7 @@ export default function LanguageSwitcher() {
   return (
     <Select
       value={language}
-      onValueChange={(value) => setLanguage(value as 'en' | 'hi' | 'ta' | 'te')}
+      onValueChange={(value) => setLanguage(value as 'en' | 'hi' | 'ta' | 'te' | 'bn' | 'mr')}
     >
       <SelectTrigger
         className={cn(
@@ -34,7 +35,11 @@ export default function LanguageSwitcher() {
         <SelectItem value="hi">हिन्दी</SelectItem>
         <SelectItem value="ta">தமிழ்</SelectItem>
         <SelectItem value="te">తెలుగు</SelectItem>
+        <SelectItem value="bn">বাংলা</SelectItem>
+        <SelectItem value="mr">मराठी</SelectItem>
       </SelectContent>
     </Select>
   );
 }
+
+    

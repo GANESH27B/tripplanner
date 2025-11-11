@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import AppHeader from '@/components/app-header';
 import { busData } from '@/lib/data';
+import { useTranslation } from '@/lib/i18n';
 
 // Mock reservation data - in a real app, this would come from a backend
 const reservationData: { [key: string]: string } = {
@@ -23,13 +24,14 @@ export default function TrackByReservationPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleSearch = () => {
     if (!reservationNumber.trim()) {
       toast({
         variant: 'destructive',
-        title: 'Reservation number required',
-        description: 'Please enter a reservation number to track your bus.',
+        title: t('track_by_reservation.error.required'),
+        description: t('track_by_reservation.error.required_desc'),
       });
       return;
     }
@@ -46,16 +48,16 @@ export default function TrackByReservationPage() {
         } else {
           toast({
             variant: 'destructive',
-            title: 'Bus not found',
-            description: `Could not find details for bus ID: ${busId}`,
+            title: t('track_by_reservation.error.not_found'),
+            description: t('track_by_reservation.error.not_found_desc', {busId}),
           });
           setIsLoading(false);
         }
       } else {
         toast({
           variant: 'destructive',
-          title: 'Invalid Reservation Number',
-          description: 'No bus found for the provided reservation number. Please check and try again.',
+          title: t('track_by_reservation.error.invalid'),
+          description: t('track_by_reservation.error.invalid_desc'),
         });
         setIsLoading(false);
       }
@@ -70,14 +72,14 @@ export default function TrackByReservationPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
               <Ticket className="h-6 w-6 text-primary" />
-              Track Bus by Reservation Number
+              {t('track_by_reservation.title')}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex w-full items-center space-x-2">
               <Input
                 type="text"
-                placeholder="Enter Reservation Number (e.g., RES12345)"
+                placeholder={t('track_by_reservation.placeholder')}
                 value={reservationNumber}
                 onChange={(e) => setReservationNumber(e.target.value)}
                 disabled={isLoading}
@@ -88,11 +90,11 @@ export default function TrackByReservationPage() {
                 ) : (
                   <Search className="mr-2 h-4 w-4" />
                 )}
-                Track
+                {t('track_by_reservation.button')}
               </Button>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              Enter the reservation number from your ticket to see the live location of your bus.
+              {t('track_by_reservation.description')}
             </p>
           </CardContent>
         </Card>
