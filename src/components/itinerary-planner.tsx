@@ -94,12 +94,7 @@ export default function ItineraryPlanner() {
                       : 'bg-muted'
                   }`}
                 >
-                  <div
-                    className="prose prose-sm max-w-full"
-                    dangerouslySetInnerHTML={{
-                      __html: message.content.replace(/\n/g, '<br />'),
-                    }}
-                  />
+                  <div className="prose prose-sm max-w-full" dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }} />
                 </div>
                 {message.role === 'user' && (
                   <Avatar className="h-8 w-8 border">
