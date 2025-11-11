@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import type { Bus, Route } from '@/lib/types';
 import {
   ResizableHandle,
@@ -16,8 +16,9 @@ import { useTranslation } from '@/lib/i18n.tsx';
 import AppHeader from '@/components/app-header';
 import { useSearchParams } from 'next/navigation';
 import { busData } from '@/lib/data';
+import { Skeleton } from '@/components/ui/skeleton';
 
-export default function LiveTrackingPage() {
+function LiveTrackingContent() {
   const [selectedRoute, setSelectedRoute] = useState<Route | null>(null);
   const [selectedBus, setSelectedBus] = useState<Bus | null>(null);
   const { t } = useTranslation();
@@ -78,8 +79,6 @@ export default function LiveTrackingPage() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col">
-       <AppHeader />
       <ResizablePanelGroup direction="horizontal" className="flex-1 border-t">
         <ResizablePanel defaultSize={25} minSize={20} maxSize={40}>
           <div className="flex h-full flex-col">
@@ -114,9 +113,17 @@ export default function LiveTrackingPage() {
           <MapView selectedRoute={selectedRoute} selectedBus={selectedBus} />
         </ResizablePanel>
       </ResizablePanelGroup>
-    </div>
   );
 }
 
-    
-    
+
+export default function LiveTrackingPage() {
+    return (
+        <div className="flex h-screen w-full flex-col">
+            <AppHeader />
+            <Suspense fallback={<div className="flex-1 p-4"><Skeleton className="h-full w-full" /></div>}>
+                <LiveTrackingContent />
+            </Suspense>
+        </div>
+    );
+}
