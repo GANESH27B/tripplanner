@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
@@ -6,7 +7,6 @@ import {
   AdvancedMarker,
   InfoWindow,
   useMap,
-  Polyline,
 } from '@vis.gl/react-google-maps';
 import { Bus, MapPin } from 'lucide-react';
 import type { Bus as BusType, Route } from '@/lib/types';
@@ -14,6 +14,8 @@ import { busData } from '@/lib/data';
 import { useTranslation } from '@/lib/i18n.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
+import Polyline from './polyline';
+
 
 const INDIA_CENTER = { lat: 20.5937, lng: 78.9629 };
 
