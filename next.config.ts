@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
     NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID,
+    // This is a workaround to check for the existence of the Gemini API key on the client.
+    NEXT_PUBLIC_GEMINI_API_KEY_CHECK: process.env.GEMINI_API_KEY ? 'true' : '',
   },
   devIndicators: {
     buildActivity: false,

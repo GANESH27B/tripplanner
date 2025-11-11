@@ -17,6 +17,7 @@ import {
 import { Input } from './ui/input';
 import { ScrollArea } from './ui/scroll-area';
 import { useTranslation } from '@/lib/i18n.tsx';
+import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -29,6 +30,13 @@ export default function ItineraryPlanner() {
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [hasApiKey, setHasApiKey] = useState(true);
+
+  useEffect(() => {
+    // A simple check to see if the key likely exists.
+    // In a real app, you might have a dedicated API endpoint for this.
+    setHasApiKey(!!process.env.NEXT_PUBLIC_GEMINI_API_KEY_CHECK);
+  }, []);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +53,7 @@ export default function ItineraryPlanner() {
         destinations: input,
         busSchedules,
       });
-      
+
       let formattedItinerary = `### ${result.summary}\n\n`;
       
       if (result.itinerary && result.itinerary.length > 0) {
@@ -94,6 +102,14 @@ export default function ItineraryPlanner() {
         <CardDescription>{t('itinerary_planner.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
+        {!hasApiKey && (
+            <Alert variant="destructive" className="mb-4">
+                <AlertTitle>Missing API Key</AlertTitle>
+                <AlertDescription>
+                    The Gemini API key is not configured. Please add it to your <code>.env</code> file as <code>GEMINI_API_KEY</code> to use the AI Planner.
+                </AlertDescription>
+            </Alert>
+        )}
         <ScrollArea className="flex-1 pr-4" ref={scrollAreaRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
@@ -147,11 +163,11 @@ export default function ItineraryPlanner() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t('itinerary_planner.placeholder')}
-            disabled={isLoading}
+            disabled={isLoading || !hasApiKey}
           />
           <Button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || !hasApiKey}
             size="icon"
             className="shrink-0"
           >
