@@ -12,6 +12,7 @@ import {
   MapPin,
   LocateFixed,
   CircleDot,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -25,9 +26,10 @@ import {
   AdvancedMarker,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { generateLocationSuggestions } from '@/ai/flows/location-suggestion-flow';
 import { useDebounce } from '@/hooks/use-debounce';
+import { useToast } from '@/hooks/use-toast';
 
 const offers = [
   {
@@ -154,6 +156,8 @@ export default function Home() {
   const [toSuggestions, setToSuggestions] = useState<string[]>([]);
   const [isFromSuggestionLoading, setIsFromSuggestionLoading] = useState(false);
   const [isToSuggestionLoading, setIsToSuggestionLoading] = useState(false);
+  const [isRouteLoading, setIsRouteLoading] = useState(false);
+  const { toast } = useToast();
 
 
   const getLocalSuggestions = (query: string) => {
@@ -203,18 +207,65 @@ export default function Home() {
     PlaceHolderImages.find((img) => img.id === id)?.imageUrl ||
     'https://placehold.co/600x400';
   
-  const handleRouteSearch = () => {
-    const fromLocation = locations.find(loc => loc.name.toLowerCase() === from.toLowerCase());
-    const toLocation = locations.find(loc => loc.name.toLowerCase() === to.toLowerCase());
+  const geocodeAddress = async (address: string): Promise<RoutePoint | null> => {
+    // First, check local static locations
+    const localLocation = locations.find(loc => loc.name.toLowerCase() === address.toLowerCase());
+    if (localLocation) {
+        return localLocation;
+    }
 
-    const points: RoutePoint[] = [];
-    if(fromLocation) points.push(fromLocation);
-    if(toLocation) points.push(toLocation);
-
-    setRoutePoints(points);
+    // If not in local, use Google's Geocoding API
+    if (window.google && window.google.maps) {
+        const geocoder = new window.google.maps.Geocoder();
+        try {
+            const results = await geocoder.geocode({ address: `${address}, India` });
+            if (results && results.results[0]) {
+                const { lat, lng } = results.results[0].geometry.location;
+                return {
+                    id: address.toLowerCase().replace(/ /g, '-'),
+                    name: address,
+                    position: { lat: lat(), lng: lng() }
+                };
+            }
+        } catch (error) {
+            console.error('Geocoding error:', error);
+        }
+    }
+    return null;
+  };
+  
+  const handleRouteSearch = async () => {
+    if (!from && !to) return;
+    
+    setIsRouteLoading(true);
+    setRoutePoints([]);
     setFromSuggestions([]);
     setToSuggestions([]);
+
+    const points: RoutePoint[] = [];
+
+    if (from) {
+        const fromPoint = await geocodeAddress(from);
+        if (fromPoint) {
+            points.push(fromPoint);
+        } else {
+            toast({ variant: 'destructive', title: `Could not find location for "${from}"` });
+        }
+    }
+
+    if (to) {
+        const toPoint = await geocodeAddress(to);
+        if (toPoint) {
+            points.push(toPoint);
+        } else {
+            toast({ variant: 'destructive', title: `Could not find location for "${to}"` });
+        }
+    }
+    
+    setRoutePoints(points);
+    setIsRouteLoading(false);
   };
+
 
   const handleSuggestionClick = (setter: (val: string) => void, suggestion: string, suggestionSetter: (val: string[]) => void) => {
     setter(suggestion);
@@ -391,7 +442,10 @@ export default function Home() {
                           </Card>
                         }
                       </div>
-                      <Button className="w-full h-12 text-base" onClick={handleRouteSearch}>Search</Button>
+                      <Button className="w-full h-12 text-base" onClick={handleRouteSearch} disabled={isRouteLoading}>
+                        {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        Search
+                      </Button>
                     </div>
                   </div>
                 </Card>
