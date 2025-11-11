@@ -44,17 +44,6 @@ export default function AppHeader() {
               {t('header.title')}
             </span>
           </Link>
-          <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
-            <Crown className="h-10 w-10 text-amber-400" />
-            <div>
-              <p className="text-sm font-bold text-slate-600">
-                {t('header.trusted_by')}
-              </p>
-              <p className="text-lg font-extrabold text-slate-800">
-                {t('header.trusted_by_count')}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
       <div className="flex items-center gap-4">
