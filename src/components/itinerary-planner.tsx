@@ -53,7 +53,7 @@ export default function ItineraryPlanner() {
       console.error('Error generating itinerary:', error);
       const errorMessage: Message = {
         role: 'assistant',
-        content: 'Sorry, I had trouble planning your trip. Please try again.',
+        content: t('itinerary_planner.error'),
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -68,7 +68,7 @@ export default function ItineraryPlanner() {
           <Sparkles className="h-5 w-5 text-primary" />{' '}
           {t('itinerary_planner.title')}
         </CardTitle>
-        <CardDescription>Tell the AI where you want to go.</CardDescription>
+        <CardDescription>{t('itinerary_planner.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col overflow-hidden p-4 pt-0">
         <ScrollArea className="flex-1 pr-4">

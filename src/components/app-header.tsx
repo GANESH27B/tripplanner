@@ -28,9 +28,9 @@ export default function AppHeader() {
         <div className="hidden items-center gap-2 border-l-2 border-slate-200 pl-4 lg:flex">
           <Crown className="h-10 w-10 text-amber-400" />
           <div>
-            <p className="text-sm font-bold text-slate-600">Trusted by</p>
+            <p className="text-sm font-bold text-slate-600">{t('header.trusted_by')}</p>
             <p className="text-lg font-extrabold text-slate-800">
-              5 Crore+ Indians
+              {t('header.trusted_by_count')}
             </p>
           </div>
         </div>
@@ -43,17 +43,17 @@ export default function AppHeader() {
             asChild
           >
             <Link href="/live-tracking">
-              <Map className="mr-2 h-5 w-5" /> Live Tracking
+              <Map className="mr-2 h-5 w-5" /> {t('header.live_tracking')}
             </Link>
           </Button>
           <Button variant="link" className="text-base font-medium text-slate-700">
-            <TicketPercent className="mr-2 h-5 w-5" /> Offers
+            <TicketPercent className="mr-2 h-5 w-5" /> {t('header.offers')}
           </Button>
           <Button variant="link" className="text-base font-medium text-slate-700">
-            <Ticket className="mr-2 h-5 w-5" /> Track Ticket
+            <Ticket className="mr-2 h-5 w-5" /> {t('header.track_ticket')}
           </Button>
           <Button variant="link" className="text-base font-medium text-slate-700">
-            <CircleHelp className="mr-2 h-5 w-5" /> Need Help?
+            <CircleHelp className="mr-2 h-5 w-5" /> {t('header.need_help')}
           </Button>
         </nav>
         <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export default function AppHeader() {
             className="hidden rounded-full border-slate-300 text-base font-medium lg:inline-flex"
           >
             <div className="flex items-center">
-              <User className="mr-2 h-5 w-5" /> Login/SignUp
+              <User className="mr-2 h-5 w-5" /> {t('header.login_signup')}
             </div>
           </Button>
         </div>

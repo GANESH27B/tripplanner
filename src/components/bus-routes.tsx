@@ -123,7 +123,7 @@ export default function BusRoutes({
         <CardTitle>{t('bus_routes.title')}</CardTitle>
         <div className="relative">
           <Input
-            placeholder="Search routes or stops..."
+            placeholder={t('bus_routes.search_placeholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pr-8"
@@ -146,7 +146,7 @@ export default function BusRoutes({
           className="mt-2"
         >
           <LocateFixed className="mr-2 h-4 w-4" />
-          {isLocating ? 'Locating...' : t('find_nearby')}
+          {isLocating ? t('bus_routes.locating') : t('find_nearby')}
         </Button>
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden p-4 pt-0">
@@ -173,7 +173,7 @@ export default function BusRoutes({
                       <div>
                         <p className="font-medium">{stop.name}</p>
                         <p className="text-sm text-muted-foreground">
-                          Route: {route.name}
+                          {t('bus_routes.route')}: {route.name}
                         </p>
                       </div>
                       <Badge variant="secondary">
@@ -215,7 +215,7 @@ export default function BusRoutes({
                       selectedRouteId === route.id ? 'default' : 'secondary'
                     }
                   >
-                    {busesByRoute[route.id]?.length || 0} Buses
+                    {busesByRoute[route.id]?.length || 0} {t('bus_routes.buses')}
                   </Badge>
                 </div>
                 {expandedRoute === route.id && (

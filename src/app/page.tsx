@@ -24,6 +24,7 @@ import { generateLocationSuggestions } from '@/ai/flows/location-suggestion-flow
 import { useDebounce } from '@/hooks/use-debounce';
 import { useToast } from '@/hooks/use-toast';
 import Directions from '@/components/directions';
+import { useTranslation } from '@/lib/i18n';
 
 const offers = [
   {
@@ -143,6 +144,7 @@ type RoutePoint = {
 };
 
 export default function Home() {
+  const { t } = useTranslation();
   const { location: userLocation } = useUserLocation();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -238,6 +240,7 @@ export default function Home() {
             }
         } catch (error) {
             console.error('Geocoding error:', error);
+            toast({ variant: 'destructive', title: t('homepage.geocoding_error'), description: (error as Error).message });
         }
     }
     return null;
@@ -245,7 +248,7 @@ export default function Home() {
   
   const handleRouteSearch = async () => {
     if (!from || !to) {
-        toast({ variant: 'destructive', title: `Please enter both a "From" and "To" location.` });
+        toast({ variant: 'destructive', title: t('homepage.route_search_error') });
         return;
     }
     
@@ -262,14 +265,14 @@ export default function Home() {
     if (fromPoint) {
         points.push(fromPoint);
     } else {
-        toast({ variant: 'destructive', title: `Could not find location for "${from}"` });
+        toast({ variant: 'destructive', title: t('homepage.geocode_error_from', {from}) });
     }
 
     toPoint = await geocodeAddress(to);
     if (toPoint) {
         points.push(toPoint);
     } else {
-        toast({ variant: 'destructive', title: `Could not find location for "${to}"` });
+        toast({ variant: 'destructive', title: t('homepage.geocode_error_to', {to}) });
     }
     
     setRoutePoints(points);
@@ -292,8 +295,8 @@ export default function Home() {
         >
           <div className="absolute inset-0 bg-blue-800/30"></div>
           <div className="container relative z-10 mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold text-white drop-shadow-md">India's Fastest Bus Ticket Booking</h1>
-            <p className="mt-2 text-lg text-white/90 drop-shadow-sm">Trusted by over 5 Crore Indians</p>
+            <h1 className="text-4xl font-bold text-white drop-shadow-md">{t('homepage.main_title')}</h1>
+            <p className="mt-2 text-lg text-white/90 drop-shadow-sm">{t('homepage.subtitle')}</p>
           </div>
         </section>
 
@@ -301,10 +304,10 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-2xl font-bold text-foreground">
-                Bus Booking Discount Offers
+                {t('homepage.offers_title')}
               </h2>
               <Button variant="link" className="text-primary">
-                View All <ChevronRight className="ml-1 h-4 w-4" />
+                {t('homepage.view_all')} <ChevronRight className="ml-1 h-4 w-4" />
               </Button>
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -331,21 +334,21 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="mb-6 text-center">
               <h2 className="text-2xl font-bold text-foreground">
-                Top Bus Routes
+                {t('homepage.top_routes_title')}
               </h2>
               <p className="text-muted-foreground">
-                Explore maps of major bus terminals across India.
+                {t('homepage.top_routes_subtitle')}
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
               <Card className="mb-6 p-4">
                 <h3 className="mb-4 text-center text-lg font-semibold text-foreground">
-                  Find a Route
+                  {t('homepage.find_route_title')}
                 </h3>
                 <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                   <div className="relative col-span-1 sm:col-span-4">
                     <Input
-                      placeholder="Leaving From"
+                      placeholder={t('homepage.from_placeholder')}
                       className="h-12 w-full rounded-lg bg-white pl-4 text-base"
                       value={from}
                       onChange={(e) => setFrom(e.target.value)}
@@ -377,7 +380,7 @@ export default function Home() {
 
                   <div className="relative col-span-1 sm:col-span-4">
                     <Input
-                      placeholder="Going To"
+                      placeholder={t('homepage.to_placeholder')}
                       className="h-12 w-full rounded-lg bg-white pl-4 text-base"
                       value={to}
                       onChange={(e) => setTo(e.target.value)}
@@ -396,7 +399,7 @@ export default function Home() {
                   <div className="col-span-1 sm:col-span-3">
                      <Button className="h-12 w-full bg-primary px-8 text-lg hover:bg-primary/90" onClick={handleRouteSearch} disabled={isRouteLoading}>
                       {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Search <ChevronRight className="ml-1 h-6 w-6" />
+                      {t('homepage.search_button')} <ChevronRight className="ml-1 h-6 w-6" />
                     </Button>
                   </div>
                 </div>
@@ -468,7 +471,7 @@ export default function Home() {
 
       <footer className="bg-slate-800 py-8 text-slate-300">
         <div className="container mx-auto px-4 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} GoSmart Transit. All rights reserved.</p>
+          <p>{t('homepage.copyright', {year: new Date().getFullYear().toString()})}</p>
         </div>
       </footer>
     </div>
