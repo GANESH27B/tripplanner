@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
   return (
     <Select
       value={language}
-      onValueChange={(value) => setLanguage(value as 'en' | 'hi')}
+      onValueChange={(value) => setLanguage(value as 'en' | 'hi' | 'ta' | 'te')}
     >
       <SelectTrigger
         className={cn(
@@ -32,6 +32,8 @@ export default function LanguageSwitcher() {
       <SelectContent align="end">
         <SelectItem value="en">English</SelectItem>
         <SelectItem value="hi">हिन्दी</SelectItem>
+        <SelectItem value="ta">தமிழ்</SelectItem>
+        <SelectItem value="te">తెలుగు</SelectItem>
       </SelectContent>
     </Select>
   );
