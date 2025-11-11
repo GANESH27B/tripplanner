@@ -76,6 +76,7 @@ const locations = [
     name: 'Esplanade Bus Stand, Kolkata',
     position: { lat: 22.5663, lng: 88.3533 },
   },
+  { id: 'vijayawada', name: 'Vijayawada', position: { lat: 16.5062, lng: 80.6480 } },
 ];
 
 // Custom hook to watch user's location
@@ -352,8 +353,8 @@ export default function Home() {
                      { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
                         <Card className='absolute z-10 mt-1 w-full'>
                           { 
-                            fromSuggestions.map(s => (
-                              <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                            fromSuggestions.map((s, i) => (
+                              <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
                           { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
@@ -384,8 +385,8 @@ export default function Home() {
                      { (toSuggestions.length > 0 || isToSuggestionLoading) &&
                         <Card className='absolute z-10 mt-1 w-full'>
                           { 
-                            toSuggestions.map(s => (
-                              <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
+                            toSuggestions.map((s, i) => (
+                              <div key={`${s}-${i}`} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
                             ))
                           }
                            { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
