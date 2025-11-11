@@ -176,8 +176,9 @@ export default function Home() {
       setIsFromSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedFrom })
         .then(res => {
-          const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
-          setFromSuggestions(prev => [...prev, ...aiSuggestions]);
+          const combined = [...localSuggestions, ...res.suggestions];
+          const uniqueSuggestions = Array.from(new Set(combined));
+          setFromSuggestions(uniqueSuggestions);
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
@@ -196,8 +197,9 @@ export default function Home() {
       setIsToSuggestionLoading(true);
       generateLocationSuggestions({ query: debouncedTo })
         .then(res => {
-          const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
-          setToSuggestions(prev => [...prev, ...aiSuggestions]);
+           const combined = [...localSuggestions, ...res.suggestions];
+          const uniqueSuggestions = Array.from(new Set(combined));
+          setToSuggestions(uniqueSuggestions);
         })
         .catch(error => {
           console.error("Error fetching AI suggestions:", error);
