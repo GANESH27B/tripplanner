@@ -21,7 +21,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import AppHeader from '@/components/app-header';
 import {
-  APIProvider,
   Map as GoogleMap,
   AdvancedMarker,
   useMap,
@@ -250,7 +249,10 @@ export default function Home() {
   };
   
   const handleRouteSearch = async () => {
-    if (!from && !to) return;
+    if (!from || !to) {
+        toast({ variant: 'destructive', title: `Please enter both a "From" and "To" location.` });
+        return;
+    }
     
     setIsRouteLoading(true);
     setRoutePoints([]);
@@ -261,22 +263,18 @@ export default function Home() {
     let fromPoint: RoutePoint | null = null;
     let toPoint: RoutePoint | null = null;
     
-    if (from) {
-        fromPoint = await geocodeAddress(from);
-        if (fromPoint) {
-            points.push(fromPoint);
-        } else {
-            toast({ variant: 'destructive', title: `Could not find location for "${from}"` });
-        }
+    fromPoint = await geocodeAddress(from);
+    if (fromPoint) {
+        points.push(fromPoint);
+    } else {
+        toast({ variant: 'destructive', title: `Could not find location for "${from}"` });
     }
 
-    if (to) {
-        toPoint = await geocodeAddress(to);
-        if (toPoint) {
-            points.push(toPoint);
-        } else {
-            toast({ variant: 'destructive', title: `Could not find location for "${to}"` });
-        }
+    toPoint = await geocodeAddress(to);
+    if (toPoint) {
+        points.push(toPoint);
+    } else {
+        toast({ variant: 'destructive', title: `Could not find location for "${to}"` });
     }
     
     setRoutePoints(points);
@@ -288,22 +286,6 @@ export default function Home() {
     setter(suggestion);
     suggestionSetter([]);
   }
-  
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-
-  if (!apiKey) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">Google Maps API Key is missing.</h1>
-          <p className="text-muted-foreground">
-            Please add your API key to the .env file.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-50">
@@ -465,9 +447,6 @@ export default function Home() {
               <div className="md:col-span-1">
                 <Card className="overflow-hidden">
                   <div className="relative h-[400px] w-full">
-                    <APIProvider
-                      apiKey={apiKey}
-                    >
                       <GoogleMap
                         mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID}
                         defaultCenter={INDIA_CENTER}
@@ -521,7 +500,6 @@ export default function Home() {
                         )}
                       </GoogleMap>
                        <LocationButton userLocation={userLocation} />
-                    </APIProvider>
                   </div>
                 </Card>
               </div>
@@ -538,5 +516,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
