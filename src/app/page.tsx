@@ -300,36 +300,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-background py-12">
-          <div className="container mx-auto px-4">
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-foreground">
-                {t('homepage.offers_title')}
-              </h2>
-              <Button variant="link" className="text-primary">
-                {t('homepage.view_all')} <ChevronRight className="ml-1 h-4 w-4" />
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {offers.map((offer) => (
-                <Card
-                  key={offer.code}
-                  className="overflow-hidden rounded-xl transition-shadow hover:shadow-lg"
-                >
-                  <Image
-                    src={getImage(offer.imageId)}
-                    alt={offer.title}
-                    width={400}
-                    height={200}
-                    className="aspect-video w-full object-cover"
-                    data-ai-hint="promotional offer"
-                  />
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="bg-slate-100 py-12">
           <div className="container mx-auto px-4">
             <div className="mb-6 text-center">
@@ -372,7 +342,7 @@ export default function Home() {
                     onClick={() => {
                       const temp = from;
                       setFrom(to);
-                      setTo(temp);
+setTo(temp);
                     }}
                   >
                     <ArrowRightLeft className="h-5 w-5 text-muted-foreground" />
