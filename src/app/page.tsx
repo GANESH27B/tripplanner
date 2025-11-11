@@ -178,7 +178,10 @@ export default function Home() {
           const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
           setFromSuggestions(prev => [...prev, ...aiSuggestions]);
         })
-        .catch(error => console.error("Error fetching AI suggestions:", error))
+        .catch(error => {
+          console.error("Error fetching AI suggestions:", error);
+          // Don't show toast for overload errors, just fail silently
+        })
         .finally(() => setIsFromSuggestionLoading(false));
     } else {
       setFromSuggestions([]);
@@ -195,7 +198,10 @@ export default function Home() {
           const aiSuggestions = res.suggestions.filter(s => !localSuggestions.includes(s));
           setToSuggestions(prev => [...prev, ...aiSuggestions]);
         })
-        .catch(error => console.error("Error fetching AI suggestions:", error))
+        .catch(error => {
+          console.error("Error fetching AI suggestions:", error);
+           // Don't show toast for overload errors, just fail silently
+        })
         .finally(() => setIsToSuggestionLoading(false));
     } else {
       setToSuggestions([]);
@@ -434,59 +440,8 @@ export default function Home() {
                 Explore maps of major bus terminals across India.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-1">
               <div className="md:col-span-1">
-                <Card>
-                  <div className="p-4">
-                    <h3 className="mb-4 text-lg font-semibold">
-                      Find a Route
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="relative">
-                         <Input
-                          placeholder="From"
-                          className="h-12 w-full rounded-lg bg-white pl-4 text-base"
-                          value={from}
-                          onChange={(e) => setFrom(e.target.value)}
-                        />
-                        { (fromSuggestions.length > 0 || isFromSuggestionLoading) &&
-                          <Card className='absolute z-10 mt-1 w-full'>
-                            { 
-                              fromSuggestions.map(s => (
-                                <div key={s} onClick={() => handleSuggestionClick(setFrom, s, setFromSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
-                              ))
-                            }
-                            { isFromSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
-                          </Card>
-                        }
-                      </div>
-                       <div className="relative">
-                        <Input
-                          placeholder="To"
-                          className="h-12 w-full rounded-lg bg-white pl-4 text-base"
-                           value={to}
-                          onChange={(e) => setTo(e.target.value)}
-                        />
-                         { (toSuggestions.length > 0 || isToSuggestionLoading) &&
-                          <Card className='absolute z-10 mt-1 w-full'>
-                            { 
-                              toSuggestions.map(s => (
-                                <div key={s} onClick={() => handleSuggestionClick(setTo, s, setToSuggestions)} className='p-2 hover:bg-muted cursor-pointer'>{s}</div>
-                              ))
-                            }
-                             { isToSuggestionLoading && <p className='p-2 text-sm text-muted-foreground'>Loading more...</p> }
-                          </Card>
-                        }
-                      </div>
-                      <Button className="w-full h-12 text-base" onClick={handleRouteSearch} disabled={isRouteLoading}>
-                        {isRouteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        Search
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              </div>
-              <div className="md:col-span-2">
                 <Card className="overflow-hidden">
                   <div className="relative h-[400px] w-full">
                     <APIProvider
