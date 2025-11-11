@@ -15,6 +15,7 @@ import {
   Ticket,
   Phone,
   Star,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -314,6 +315,9 @@ setIsToSuggestionLoading(true);
       case 'favourites':
         router.push('/favourites');
         break;
+      case 'ai-planner':
+        router.push('/live-tracking?tab=itinerary-planner');
+        break;
     }
   };
 
@@ -335,10 +339,11 @@ setIsToSuggestionLoading(true);
 
         <section className="bg-slate-100 py-12" ref={searchSectionRef}>
           <div className="container mx-auto px-4">
-             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
+             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
                 <FeatureCard onClick={() => handleFeatureClick('nearby')} icon={<Search className="w-10 h-10" />} title={t('homepage.feature.nearby')} />
                 <FeatureCard onClick={() => handleFeatureClick('reservation')} icon={<Ticket className="w-10 h-10" />} title={t('homepage.feature.reservation')} />
                 <FeatureCard onClick={() => handleFeatureClick('vehicle')} icon={<Bus className="w-10 h-10" />} title={t('homepage.feature.vehicle')} />
+                <FeatureCard onClick={() => handleFeatureClick('ai-planner')} icon={<Sparkles className="w-10 h-10" />} title={t('homepage.feature.ai_planner')} />
                 <FeatureCard onClick={() => handleFeatureClick('emergency')} icon={<Phone className="w-10 h-10" />} title={t('homepage.feature.emergency')} />
                 <FeatureCard onClick={() => handleFeatureClick('favourites')} icon={<Star className="w-10 h-10" />} title={t('homepage.feature.favourites')} />
               </div>
@@ -484,4 +489,5 @@ setIsToSuggestionLoading(true);
   );
 }
 
+    
     

@@ -73,6 +73,7 @@ const translations = {
     'bus_routes.toast.geolocation_error': 'Geolocation not supported',
     'bus_routes.toast.geolocation_error_desc': 'Your browser does not support geolocation.',
     'homepage.suggestions.loading': 'Loading more...',
+    'homepage.feature.ai_planner': 'AI Trip Planner',
   },
   hi: {
     'app.title': 'गोस्मार्ट ट्रांजिट',
@@ -143,6 +144,7 @@ const translations = {
     'bus_routes.toast.geolocation_error': 'जियोलोकेशन समर्थित नहीं है',
     'bus_routes.toast.geolocation_error_desc': 'आपका ब्राउज़र जियोलोकेशन का समर्थन नहीं करता है।',
     'homepage.suggestions.loading': 'और लोड हो रहा है...',
+    'homepage.feature.ai_planner': 'एआई यात्रा योजनाकार',
   },
   ta: {
     'app.title': 'கோஸ்மார்ட் டிரான்சிட்',
@@ -213,6 +215,7 @@ const translations = {
     'bus_routes.toast.geolocation_error': 'புவிஇருப்பிடம் ஆதரிக்கப்படவில்லை',
     'bus_routes.toast.geolocation_error_desc': 'உங்கள் உலாவி புவிஇருப்பிடத்தை ஆதரிக்கவில்லை.',
     'homepage.suggestions.loading': 'மேலும் ஏற்றுகிறது...',
+    'homepage.feature.ai_planner': 'AI பயண திட்டமிடுபவர்',
   },
   te: {
     'app.title': 'గోస్మార్ట్ ట్రాన్సిట్',
@@ -283,6 +286,7 @@ const translations = {
     'bus_routes.toast.geolocation_error': 'జియోలొకేషన్ మద్దతు లేదు',
     'bus_routes.toast.geolocation_error_desc': 'మీ బ్రౌజర్ జియోలొకేషన్‌కు మద్దతు ఇవ్వదు.',
     'homepage.suggestions.loading': 'మరింత లోడ్ అవుతోంది...',
+    'homepage.feature.ai_planner': 'AI ట్రిప్ ప్లానర్',
   },
   bn: {
     'app.title': 'গোস্মার্ট ট্রানজিট',
@@ -309,7 +313,7 @@ const translations = {
     'find_nearby': 'আমার কাছাকাছি বাস স্টপ খুঁজুন',
     'nearby_stops.title': 'কাছাকাছি বাস স্টপ',
     'homepage.main_title': 'রিয়েল-টাইм বাস ট্র্যাকিং এবং স্মার্ট ভ্রমণ পরিকল্পনা',
-    'homepage.subtitle': 'শহরের ট্রانজিটের জন্য আপনার बुद्धिমান ভ্রমণ সঙ্গী।',
+    'homepage.subtitle': 'শহরের ট্রানজিটের জন্য আপনার बुद्धिমান ভ্রমণ সঙ্গী।',
     'homepage.offers_title': 'बस बुकिंग छूट অফার',
     'homepage.view_all': 'সব দেখুন',
     'homepage.top_routes_title': 'শীর্ষ बस ਰूट',
@@ -319,7 +323,7 @@ const translations = {
     'homepage.to_placeholder': 'কোথায়',
     'homepage.find_bus_or_route_title': 'একটি বাস বা রুট খুঁজুন',
     'homepage.from_placeholder_bus': 'থেকে / बस #',
-    'homepage.search_button': 'অনুসন্ধان করুন',
+    'homepage.search_button': 'অনুসন্ধান করুন',
     'homepage.geocode_error_from': '"{from}" এর জন্য অবস্থান খুঁজে পাওয়া যায়নি',
     'homepage.geocode_error_to': '"{to}" এর জন্য অবস্থান খুঁজে পাওয়া যায়নি',
     'homepage.geocoding_error': 'জিওকোডিং ত্রুটি',
@@ -350,9 +354,10 @@ const translations = {
     'homepage.feature.favourites': 'আমার পছন্দসই',
     'bus_routes.toast.location_error': 'আপনার অবস্থান পেতে முடியவில்லை',
     'bus_routes.toast.location_error_desc': 'অনুগ্রহ করে নিশ্চিত করুন যে আপনি এই সাইটের জন্য অবস্থান পরিষেবাগুলি সক্ষম করেছেন।',
-    'bus_routes.toast.geolocation_error': 'জিওলোকেশন समर्थিত নয়',
+    'bus_routes.toast.geolocation_error': 'জিওলোকেশন समर्थित নয়',
     'bus_routes.toast.geolocation_error_desc': 'আপনার ব্রাউজার জিওলোকেশন সমর্থন করে না।',
     'homepage.suggestions.loading': 'আরও লোড হচ্ছে...',
+    'homepage.feature.ai_planner': 'এআই ট্রিপ প্ল্যানার',
   },
   mr: {
     'app.title': 'गोस्मार्ट ट्रान्झिट',
@@ -423,6 +428,7 @@ const translations = {
     'bus_routes.toast.geolocation_error': 'जिओलोकेशन समर्थित नाही',
     'bus_routes.toast.geolocation_error_desc': 'तुमचा ब्राउझर जिओलोकेशनला समर्थन देत नाही.',
     'homepage.suggestions.loading': 'अधिक लोड होत आहे...',
+    'homepage.feature.ai_planner': 'एआय ट्रिप प्लॅनर',
   },
 };
 
@@ -469,4 +475,5 @@ export function useTranslation() {
   return context;
 }
 
+    
     

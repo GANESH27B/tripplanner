@@ -23,12 +23,18 @@ export default function LiveTrackingPage() {
   const { t } = useTranslation();
   const searchParams = useSearchParams();
   const busRoutesRef = useRef<{ findNearby: () => void }>(null);
+  const [activeTab, setActiveTab] = useState('bus-routes');
 
 
   useEffect(() => {
     const routeId = searchParams.get('routeId');
     const busId = searchParams.get('busId');
     const action = searchParams.get('action');
+    const tab = searchParams.get('tab');
+
+    if (tab) {
+        setActiveTab(tab);
+    }
 
     if (action === 'findNearby' && busRoutesRef.current) {
         busRoutesRef.current.findNearby();
@@ -77,7 +83,7 @@ export default function LiveTrackingPage() {
       <ResizablePanelGroup direction="horizontal" className="flex-1 border-t">
         <ResizablePanel defaultSize={25} minSize={20} maxSize={40}>
           <div className="flex h-full flex-col">
-            <Tabs defaultValue="bus-routes" className="flex flex-1 flex-col">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-1 flex-col">
               <TabsList className="m-2 grid w-auto grid-cols-2 self-start">
                 <TabsTrigger value="bus-routes">
                   {t('tabs.bus_routes')}
@@ -112,4 +118,5 @@ export default function LiveTrackingPage() {
   );
 }
 
+    
     
