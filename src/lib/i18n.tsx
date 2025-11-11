@@ -13,7 +13,6 @@ const translations = {
     'header.live_tracking': 'Live Tracking',
     'header.offers': 'Offers',
     'header.track_ticket': 'Track Ticket',
-    'header.need_help': 'Need Help?',
     'header.login_signup': 'Login/SignUp',
     'language': 'Language',
     'bus_routes.title': 'Bus Routes',
@@ -60,7 +59,6 @@ const translations = {
     'header.live_tracking': 'लाइव ट्रैकिंग',
     'header.offers': 'ऑफर',
     'header.track_ticket': 'टिकट ट्रैक करें',
-    'header.need_help': 'मदद चाहिए?',
     'header.login_signup': 'लॉगिन/साइन अप',
     'language': 'भाषा',
     'bus_routes.title': 'बस मार्ग',
@@ -107,7 +105,6 @@ const translations = {
     'header.live_tracking': 'நேரடி கண்காணிப்பு',
     'header.offers': 'சலுகைகள்',
     'header.track_ticket': 'டிக்கெட் கண்காணிக்க',
-    'header.need_help': 'உதவி தேவையா?',
     'header.login_signup': 'உள்நுழை/பதிவு',
     'language': 'மொழி',
     'bus_routes.title': 'பஸ் ಮಾರ್ಗಗಳು',
@@ -154,7 +151,6 @@ const translations = {
     'header.live_tracking': 'లైవ్ ట్రాకింగ్',
     'header.offers': 'ఆఫర్లు',
     'header.track_ticket': 'టికెట్ ట్రాక్ చేయండి',
-    'header.need_help': 'సహాయం కావాలా?',
     'header.login_signup': 'లాగిన్/సైన్అప్',
     'language': 'மொழி',
     'bus_routes.title': 'బస్సు మార్గాలు',
@@ -236,5 +232,3 @@ export function useTranslation() {
   }
   return context;
 }
-
-    

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import {
   TicketPercent,
   Ticket,
-  CircleHelp,
   User,
   Crown,
   Map,
@@ -80,12 +79,6 @@ export default function AppHeader() {
             className="text-base font-medium text-slate-700"
           >
             <Ticket className="mr-2 h-5 w-5" /> {t('header.track_ticket')}
-          </Button>
-          <Button
-            variant="link"
-            className="text-base font-medium text-slate-700"
-          >
-            <CircleHelp className="mr-2 h-5 w-5" /> {t('header.need_help')}
           </Button>
         </nav>
         <div className="flex items-center gap-2">
